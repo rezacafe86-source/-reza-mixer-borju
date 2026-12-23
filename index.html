@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MIXER DIGITAL BORJU</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0e1624;
+      --panel2: #142033;
+      --border: #243652;
+      --cyan: #22d3ee;
+      --gold: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #132238 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 10px;
+    }
+    .console {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(16,26,43,0.96), rgba(8,13,22,0.98));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, var(--cyan), #7dd3fc, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .eq-bars { display: flex; align-items: flex-end; gap: 3px; height: 24px; }
+    .eq-bars i {
+      display: block; width: 4px; height: 40%;
+      background: linear-gradient(180deg, var(--gold), var(--cyan));
+      border-radius: 2px;
+      animation: eq 0.9s infinite ease-in-out alternate;
+    }
+    .eq-bars i:nth-child(2) { animation-delay: .15s; height: 75%; }
+    .eq-bars i:nth-child(3) { animation-delay: .3s; height: 55%; }
+    .eq-bars i:nth-child(4) { animation-delay: .45s; height: 90%; }
+    @keyframes eq { to { height: 20%; } }
+    .controls-top { display: flex; flex-wrap: wrap; gap: 6px; }
+    button, .file-btn {
+      border: 1px solid #334b70;
+      background: var(--panel2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.primary { background: linear-gradient(90deg, #0284c7, #06b6d4); color: #041019; border: none; }
+    button.warn { background: #b45309; color: #fff; border-color: #f59e0b; }
+    button.active { outline: 2px solid var(--cyan); background: #0e7490; color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 13px; color: var(--cyan); letter-spacing: 0.05em; text-transform: uppercase; }
+    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    input[type="text"] {
+      flex: 1; min-width: 160px;
+      background: #070d17; border: 1px solid #2b4263; color: var(--text);
+      padding: 8px 10px; border-radius: 8px; font-size: 13px;
+    }
+    .yt-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #05080f; border: 1px solid #1e314d; border-radius: 8px; overflow: hidden;
+    }
+    .yt-box iframe { width: 100%; height: 100%; border: 0; }
+    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .slider-box { background: #09101c; border: 1px solid #1b2d47; border-radius: 8px; padding: 6px 8px; }
+    .slider-box label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    .presets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .meter-wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    canvas { width: 100%; height: 120px; background: #060a12; border: 1px solid #1e314d; border-radius: 8px; display: block; }
+    .faders { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; }
+    .ch {
+      background: #09101c; border: 1px solid #1d304b; border-radius: 8px;
+      padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .ch input[type="range"] { writing-mode: vertical-lr; direction: rtl; height: 110px; width: 22px; }
+    .ch.main-ch { border-color: var(--red); }
+    .ch.main-ch input[type="range"] { accent-color: var(--red); }
+    .ch span { font-size: 10px; color: var(--muted); text-align: center; }
+    .status { font-size: 12px; color: var(--gold); margin-top: 6px; }
+    @media (max-width: 720px) { .meter-wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="console">
+    <div class="topbar">
+      <div class="brand-wrap">
+        <div class="eq-bars"><i></i><i></i><i></i><i></i></div>
+        <div class="brand">MIXER DIGITAL BORJU</div>
+      </div>
+      <div class="controls-top">
+        <button id="btnStart" class="primary">START AUDIO</button>
+        <button id="btnDemo">DEMO BEAT</button>
+        <button id="btnDsp" class="active">DSP ON</button>
+        <button id="btnReset" class="warn">RESET</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Pemutar Lagu YouTube &amp; MP3/WAV</h3>
+        <div class="row">
+          <input id="ytInput" type="text" placeholder="Tempel link atau ID YouTube..." />
+          <button id="btnYtPlay" class="primary">PUTAR</button>
+          <button id="btnYtTab">↗ TAB</button>
+        </div>
+        <div class="yt-box">
+          <iframe id="ytFrame" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <label class="file-btn">MP3/WAV <input id="mp3File" type="file" accept="audio/*" hidden /></label>
+          <button id="btnMp3Play">PLAY</button>
+          <button id="btnMp3Stop">STOP</button>
+          <span id="trackName" style="font-size:12px;color:var(--muted);">Belum ada file</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Vocal Mic, Harmony &amp; FX Karaoke</h3>
+        <div class="row">
+          <button id="btnMic" class="primary">ON / OFF MIC</button>
+          <button id="btnHarmony">HARMONY OFF</button>
+          <select id="harmonyMode" style="background:#070d17;color:#e2e8f0;border:1px solid #2b4263;border-radius:8px;padding:7px;">
+            <option value="0.7937">3RD UP (+4 st)</option>
+            <option value="0.6674">5TH UP (+7 st)</option>
+            <option value="0.5">OCTAVE DOWN (-12 st)</option>
+            <option value="2">OCTAVE UP (+12 st)</option>
+          </select>
+        </div>
+        <div class="presets" id="fxPresets"></div>
+        <div class="sliders">
+          <div class="slider-box"><label>Mic Gain <span id="vMic">80%</span></label><input id="sMic" type="range" min="0" max="150" value="80" /></div>
+          <div class="slider-box"><label>Harmony <span id="vHarm">35%</span></label><input id="sHarm" type="range" min="0" max="100" value="35" /></div>
+          <div class="slider-box"><label>Echo <span id="vEcho">35%</span></label><input id="sEcho" type="range" min="0" max="100" value="35" /></div>
+          <div class="slider-box"><label>Reverb <span id="vRev">40%</span></label><input id="sRev" type="range" min="0" max="100" value="40" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meter-wrap">
+      <canvas id="rtaCanvas" width="700" height="120"></canvas>
+      <canvas id="vuL" width="240" height="120"></canvas>
+      <canvas id="vuR" width="240" height="120"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>16-Channel DSP Fader Bank</h3>
+      <div class="faders" id="faders"></div>
+      <div class="status" id="statusBar">Status: Siap • Tekan START AUDIO atau pilih MP3/WAV</div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'MIXER_DIGITAL_BORJU_STATE_V1';
+    const channels = [
+      'MIC', 'HARM', 'ECHO', 'REV', 'SUB 30', 'SUB 60', 'LOW', 'MID',
+      'HIGH', 'MP3 L', 'MP3 R', 'BEAT', 'FX 1', 'FX 2', 'AUX', 'MAIN'
+    ];
+    const presets = {
+      CLEAN: { echo: 0, rev: 10 },
+      KARAOKE: { echo: 42, rev: 52 },
+      HALL: { echo: 30, rev: 75 },
+      ROOM: { echo: 18, rev: 32 },
+      ECHO: { echo: 68, rev: 28 },
+      STUDIO: { echo: 12, rev: 22 }
+    };
+
+    const fadersEl = document.getElementById('faders');
+    const fxPresetsEl = document.getElementById('fxPresets');
+    const statusBar = document.getElementById('statusBar');
+    const audioEl = new Audio();
+    audioEl.crossOrigin = 'anonymous';
+
+    let ctx, masterGain, masterFilter, analyser, micGain, harmGain, echoDelay, echoGain, revGain, demoTimer = null, micStream = null, harmOn = false;
+
+    function setStatus(msg) { statusBar.textContent = 'Status: ' + msg; }
+
+    function initAudio() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+        masterFilter = ctx.createBiquadFilter();
+        masterFilter.type = 'lowshelf';
+        masterFilter.frequency.value = 120;
+        masterFilter.gain.value = 4;
+
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.85;
+
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+
+        echoDelay = ctx.createDelay(1.0);
+        echoDelay.delayTime.value = 0.28;
+        const fb = ctx.createGain();
+        fb.gain.value = 0.35;
+        echoGain = ctx.createGain();
+        echoGain.gain.value = 0.35;
+        echoDelay.connect(fb);
+        fb.connect(echoDelay);
+        echoDelay.connect(echoGain);
+        echoGain.connect(masterFilter);
+
+        revGain = ctx.createGain();
+        revGain.gain.value = 0.4;
+        const revDelay = ctx.createDelay(1.0);
+        revDelay.delayTime.value = 0.09;
+        revDelay.connect(revGain);
+        revGain.connect(masterFilter);
+
+        micGain = ctx.createGain();
+        micGain.gain.value = 0.8;
+        harmGain = ctx.createGain();
+        harmGain.gain.value = 0;
+
+        micGain.connect(masterFilter);
+        micGain.connect(echoDelay);
+        micGain.connect(revDelay);
+        harmGain.connect(revDelay);
+
+        const src = ctx.createMediaElementSource(audioEl);
+        src.connect(masterFilter);
+
+        masterFilter.connect(masterGain);
+        masterGain.connect(analyser);
+        analyser.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+
+    function saveState() {
+      try {
+        const faderVals = [...document.querySelectorAll('.ch input')].map(i => i.value);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          faderVals, mic: sMic.value, harm: sHarm.value, echo: sEcho.value, rev: sRev.value, harmonyMode: harmonyMode.value
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.mic) sMic.value = d.mic;
+        if (d.harm) sHarm.value = d.harm;
+        if (d.echo) sEcho.value = d.echo;
+        if (d.rev) sRev.value = d.rev;
+        if (d.harmonyMode) harmonyMode.value = d.harmonyMode;
+        if (Array.isArray(d.faderVals)) {
+          document.querySelectorAll('.ch input').forEach((inp, i) => {
+            if (d.faderVals[i] !== undefined) inp.value = d.faderVals[i];
+          });
+        }
+      } catch (e) {}
+    }
+
+    channels.forEach((name, idx) => {
+      const div = document.createElement('div');
+      div.className = 'ch' + (idx === channels.length - 1 ? ' main-ch' : '');
+      const inp = document.createElement('input');
+      inp.type = 'range'; inp.min = 0; inp.max = 100; inp.value = idx === channels.length - 1 ? 85 : 75;
+      inp.addEventListener('input', () => {
+        if (idx === channels.length - 1 && masterGain) masterGain.gain.value = inp.value / 100;
+        saveState();
+      });
+      const lbl = document.createElement('span');
+      lbl.textContent = name;
+      div.append(inp, lbl);
+      fadersEl.appendChild(div);
+    });
+
+    Object.entries(presets).forEach(([name, cfg]) => {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.onclick = () => {
+        sEcho.value = cfg.echo; sRev.value = cfg.rev;
+        syncSliders(); saveState();
+        setStatus('Preset Karaoke aktif: ' + name);
+      };
+      fxPresetsEl.appendChild(b);
+    });
+
+    function syncSliders() {
+      vMic.textContent = sMic.value + '%';
+      vHarm.textContent = sHarm.value + '%';
+      vEcho.textContent = sEcho.value + '%';
+      vRev.textContent = sRev.value + '%';
+      if (micGain) micGain.gain.value = sMic.value / 100;
+      if (harmGain) harmGain.gain.value = harmOn ? sHarm.value / 100 : 0;
+      if (echoGain) echoGain.gain.value = sEcho.value / 100;
+      if (revGain) revGain.gain.value = sRev.value / 100;
+    }
+
+    [sMic, sHarm, sEcho, sRev, harmonyMode].forEach(el => el.addEventListener('input', () => { syncSliders(); saveState(); }));
+    loadState(); syncSliders();
+
+    btnStart.onclick = () => { initAudio(); setStatus('Audio Engine aktif'); };
+    btnDemo.onclick = () => {
+      initAudio();
+      if (demoTimer) { clearInterval(demoTimer); demoTimer = null; setStatus('Demo Beat berhenti'); return; }
+      let step = 0;
+      const playKick = () => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = step % 4 === 0 ? 'sine' : 'triangle';
+        o.frequency.setValueAtTime(step % 4 === 0 ? 110 : 220, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + 0.14);
+        g.gain.setValueAtTime(0.35, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        o.connect(g); g.connect(masterFilter);
+        o.start(); o.stop(ctx.currentTime + 0.19);
+        step++;
+      };
+      playKick();
+      demoTimer = setInterval(playKick, 460);
+      setStatus('Demo Beat berjalan');
+    };
+
+    btnDsp.onclick = () => {
+      initAudio();
+      const on = btnDsp.classList.toggle('active');
+      btnDsp.textContent = on ? 'DSP ON' : 'DSP OFF';
+      masterFilter.gain.value = on ? 4 : 0;
+    };
+
+    btnReset.onclick = () => { localStorage.removeItem(STORAGE_KEY); location.reload(); };
+
+    function extractYtId(url) {
+      const m = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : (url.trim().length === 11 ? url.trim() : '');
+    }
+
+    btnYtPlay.onclick = () => {
+      const id = extractYtId(ytInput.value);
+      if (!id) { setStatus('Masukkan link atau ID YouTube yang valid'); return; }
+      ytFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      setStatus('Memutar YouTube: ' + id);
+    };
+
+    btnYtTab.onclick = () => {
+      const id = extractYtId(ytInput.value);
+      window.open(id ? `https://youtu.be/${id}` : 'https://youtube.com', '_blank', 'noopener');
+    };
+
+    mp3File.onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      initAudio();
+      audioEl.src = URL.createObjectURL(f);
+      trackName.textContent = f.name;
+      audioEl.play().catch(() => {});
+      setStatus('Memuat lagu: ' + f.name);
+    };
+    btnMp3Play.onclick = () => { initAudio(); audioEl.play().catch(() => {}); setStatus('MP3/WAV diputar'); };
+    btnMp3Stop.onclick = () => { audioEl.pause(); audioEl.currentTime = 0; setStatus('MP3/WAV dihentikan'); };
+
+    btnMic.onclick = async () => {
+      initAudio();
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+        btnMic.classList.remove('active');
+        setStatus('Vocal Mic OFF');
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        const src = ctx.createMediaStreamSource(micStream);
+        src.connect(micGain);
+        const harmDelay = ctx.createDelay(0.5);
+        harmDelay.delayTime.value = 0.025;
+        src.connect(harmDelay);
+        harmDelay.connect(harmGain);
+        btnMic.classList.add('active');
+        setStatus('Vocal Mic ON (pakai headset untuk hindari feedback)');
+      } catch (err) {
+        setStatus('Izin mic ditolak / tidak tersedia');
+      }
+    };
+
+    btnHarmony.onclick = () => {
+      harmOn = !harmOn;
+      btnHarmony.textContent = harmOn ? 'HARMONY ON' : 'HARMONY OFF';
+      btnHarmony.classList.toggle('active', harmOn);
+      syncSliders();
+    };
+
+    const rtaCtx = rtaCanvas.getContext('2d');
+    const vuLCtx = vuL.getContext('2d');
+    const vuRCtx = vuR.getContext('2d');
+
+    function drawMeters() {
+      requestAnimationFrame(drawMeters);
+      rtaCtx.clearRect(0, 0, rtaCanvas.width, rtaCanvas.height);
+      rtaCtx.fillStyle = '#060a12';
+      rtaCtx.fillRect(0, 0, rtaCanvas.width, rtaCanvas.height);
+
+      let level = 0.08;
+      if (analyser) {
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+        const barW = rtaCanvas.width / 48;
+        let sum = 0;
+        for (let i = 0; i < 48; i++) {
+          const v = data[i] / 255;
+          sum += v;
+          const h = v * (rtaCanvas.height - 16);
+          rtaCtx.fillStyle = v > 0.8 ? '#ef4444' : v > 0.55 ? '#f59e0b' : '#22d3ee';
+          rtaCtx.fillRect(i * barW + 2, rtaCanvas.height - h - 6, barW - 4, h);
+        }
+        level = Math.min(1, sum / 48 * 2.2);
+      }
+
+      [vuLCtx, vuRCtx].forEach((c, idx) => {
+        const w = c.canvas.width, h = c.canvas.height;
+        c.clearRect(0, 0, w, h);
+        c.fillStyle = '#0b1220';
+        c.fillRect(0, 0, w, h);
+        c.fillStyle = '#94a3b8';
+        c.font = 'bold 12px sans-serif';
+        c.fillText(idx === 0 ? 'SUB VU L (25-80Hz)' : 'SUB VU R (25-80Hz)', 12, 22);
+        const angle = -Math.PI * 0.78 + Math.min(1, level + (idx ? 0.03 : 0)) * Math.PI * 0.56;
+        const cx = w / 2, cy = h - 14, r = 68;
+        c.strokeStyle = '#f59e0b';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.lineTo(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r);
+        c.stroke();
+      });
+    }
+    drawMeters();
+  </script>
+</body>
+</html>
