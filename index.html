@@ -1,1617 +1,1250 @@
 
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MIXER DIGITAL BORJU — DIGITAL SOUND CONSOLE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REZA CAFE77 — Mixer Digital 30-CH 3D Live Streaming</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
     :root {
-      --bg-obsidian: #04070c;
-      --bg-panel: #0c121b;
-      --border-metal: #263245;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
       --cyan: #22d3ee;
-      --gold: #fbbf24;
-      --green: #22c55e;
-      --orange: #ff5722;
-      --red: #ef4444;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --bg-dark: #07090d;
+      --chassis: #11151d;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.14), transparent 38%),
+        radial-gradient(circle at 80% 0%, rgba(34, 211, 238, 0.10), transparent 35%),
+        linear-gradient(180deg, #06080c 0%, #0b0f17 50%, #05070a 100%);
+      color: #f8fafc;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, #162030 0%, #04070c 72%);
-      color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
-    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
-
-    .brand-title {
-      background: linear-gradient(90deg, #22d3ee 0%, #67e8f9 35%, #fbbf24 72%, #f59e0b 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.4));
+    /* 3D Console Perspective */
+    .studio-3d-stage {
+      perspective: 1600px;
+    }
+    .console-3d-deck {
+      transform: rotateX(7deg);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      background: linear-gradient(180deg, #1b212d 0%, #10141c 45%, #0c0f15 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.72),
+        0 8px 0 #090b10,
+        0 10px 0 rgba(245, 158, 11, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -18px 36px rgba(0, 0, 0, 0.55);
+    }
+    .console-3d-deck.flat-view {
+      transform: rotateX(0deg);
     }
 
-    .bevel-box {
-      background: linear-gradient(180deg, #131b27 0%, #0a0f17 100%);
-      border: 1px solid #263245;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 14px rgba(0,0,0,0.68);
-      border-radius: 7px;
+    .panel-3d {
+      background: linear-gradient(180deg, rgba(24, 30, 42, 0.96) 0%, rgba(12, 16, 23, 0.98) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .hw-btn {
-      background: linear-gradient(180deg, #222d3e 0%, #111822 100%);
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-      transition: all 0.12s ease;
-      cursor: pointer;
+    .channel-strip {
+      background: linear-gradient(180deg, #1d2432 0%, #121721 60%, #0d1018 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 6px 14px rgba(0, 0, 0, 0.4);
     }
-    .hw-btn:active { transform: scale(0.96); }
-    .hw-btn.on-green {
-      background: linear-gradient(180deg, rgba(34,197,94,0.36) 0%, rgba(20,83,45,0.55) 100%);
-      border-color: #22c55e;
-      color: #dcfce7;
-      box-shadow: 0 0 10px rgba(34,197,94,0.38);
-    }
-    .hw-btn.on-cyan {
-      background: linear-gradient(180deg, rgba(34,211,238,0.36) 0%, rgba(14,116,144,0.55) 100%);
-      border-color: #22d3ee;
-      color: #cffafe;
-      box-shadow: 0 0 10px rgba(34,211,238,0.38);
-    }
-    .hw-btn.on-orange {
-      background: linear-gradient(180deg, rgba(255,87,34,0.42) 0%, rgba(154,52,18,0.6) 100%);
-      border-color: #ff5722;
-      color: #ffedd5;
-      box-shadow: 0 0 10px rgba(255,87,34,0.42);
-    }
-    .hw-btn.on-red {
-      background: linear-gradient(180deg, rgba(239,68,68,0.48) 0%, rgba(127,29,29,0.62) 100%);
-      border-color: #ef4444;
-      color: #fee2e2;
-      box-shadow: 0 0 10px rgba(239,68,68,0.42);
+    .channel-strip.selected {
+      border-color: rgba(245, 158, 11, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(245, 158, 11, 0.45),
+        0 0 18px rgba(245, 158, 11, 0.18),
+        inset 0 1px 0 rgba(253, 224, 71, 0.25);
     }
 
-    /* Animated Mini EQ Bars */
-    .mini-eq-bar {
-      width: 3px;
-      border-radius: 1px;
-      background: linear-gradient(to top, #22c55e, #22d3ee, #fbbf24);
-      animation: eqPulse 0.85s infinite ease-in-out alternate;
-    }
-    @keyframes eqPulse {
-      from { height: 22%; }
-      to { height: 100%; }
-    }
-
-    /* Range Sliders */
-    input[type="range"].studio-slider {
+    /* Hardware Faders */
+    input[type="range"].fader-h {
       -webkit-appearance: none;
       appearance: none;
-      width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: #060a10;
-      border: 1px solid #263245;
-      outline: none;
+      background: linear-gradient(90deg, #090c12, #273142);
+      border: 1px solid rgba(255,255,255,0.08);
     }
-    input[type="range"].studio-slider::-webkit-slider-thumb {
+    input[type="range"].fader-h::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 4px;
-      background: linear-gradient(180deg, #e2e8f0 0%, #64748b 50%, #1e293b 100%);
-      border: 1px solid #22d3ee;
-      box-shadow: 0 0 6px rgba(34,211,238,0.45);
+      background: linear-gradient(180deg, #fde047, #d97706);
+      border: 1px solid #fef08a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
       cursor: pointer;
     }
 
-    .no-scrollbar::-webkit-scrollbar { height: 5px; width: 5px; }
-    .no-scrollbar::-webkit-scrollbar-track { background: #090d14; }
-    .no-scrollbar::-webkit-scrollbar-thumb { background: #2c384e; border-radius: 4px; }
-
-    /* Fader Bank */
-    .fader-bank {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      padding: 6px;
-      min-height: 222px;
+    input[type="range"].fader-v {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 108px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #07090d 0%, #1f2937 50%, #374151 100%);
+      border: 1px solid rgba(255,255,255,0.1);
+      transform: rotate(-90deg);
+      cursor: pointer;
     }
-    .ch-strip {
-      flex: 1 0 58px;
-      min-width: 58px;
-      max-width: 92px;
-      height: 212px;
-      background: linear-gradient(180deg, #161d28 0%, #0b0f16 62%, #080b10 100%);
-      border: 1px solid #263245;
-      border-radius: 5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 5px 3px;
-    }
-    .ch-strip.selected {
-      border-color: #22d3ee;
-      box-shadow: inset 0 0 12px rgba(34,211,238,0.18);
-    }
-    .ch-strip.main-strip {
-      background: linear-gradient(180deg, #271519 0%, #120b0e 100%);
-      border-color: #7f2d2d;
+    input[type="range"].fader-v::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 22px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #475569 50%, #e2e8f0 100%);
+      border: 1px solid #f59e0b;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.75);
     }
 
-    .fader-slot {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      margin: 4px 0 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      cursor: ns-resize;
+    .led-dot {
+      box-shadow: 0 0 10px currentColor;
     }
-    .fader-track {
-      position: relative;
-      width: 4px;
-      height: 92%;
-      background: #040609;
-      border-radius: 2px;
-      box-shadow: inset 0 0 3px #000, 1px 0 0 rgba(255,255,255,0.06);
+    .sfx-btn {
+      background: linear-gradient(180deg, #242c3c 0%, #131822 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 4px 0 #090c12, inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .fader-scale {
-      position: absolute;
-      left: 3px;
-      top: 4%;
-      bottom: 4%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7px;
-      color: #64748b;
-      pointer-events: none;
-    }
-    .fader-thumb {
-      position: absolute;
-      left: 50%;
-      width: 28px;
-      height: 15px;
-      transform: translate(-50%, 50%);
-      border-radius: 2px;
-      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 28%, #334155 52%, #64748b 80%, #1e293b 100%);
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.85);
-      pointer-events: none;
-    }
-    .fader-thumb::after {
-      content: "";
-      position: absolute;
-      left: 2px;
-      right: 2px;
-      top: 50%;
-      height: 2px;
-      transform: translateY(-50%);
-      background: #0f172a;
-    }
-    .fader-thumb.red-thumb {
-      background: linear-gradient(180deg, #ff7b7b 0%, #ef4444 35%, #7f1d1d 55%, #dc2626 85%, #450a0a 100%);
-      border-color: #fca5a5;
-    }
-    .fader-thumb.red-thumb::after { background: #ffffff; }
-
-    /* Dual Analog VU */
-    .vu-meter {
-      position: relative;
-      flex: 1;
-      height: 100%;
-      background: radial-gradient(circle at 50% 90%, #fff3c4 0%, #f1d48f 58%, #b9934c 100%);
-      border: 2px solid #2b3547;
-      border-radius: 5px;
-      overflow: hidden;
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.45);
-    }
-    .vu-needle {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      width: 1.5px;
-      height: 82%;
-      background: #1c1917;
-      transform-origin: bottom center;
-      transform: rotate(-42deg);
-      transition: transform 0.06s linear;
-    }
-    .vu-pivot {
-      position: absolute;
-      bottom: -6px;
-      left: 50%;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #334155 0%, #0f172a 100%);
-      transform: translateX(-50%);
+    .sfx-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #090c12;
     }
 
-    /* Rotary Adjust Knob */
-    .rotary-knob {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #475569 0%, #1e293b 42%, #090d14 100%);
-      border: 2px solid #334155;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.85), inset 0 1px 2px rgba(255,255,255,0.25);
-      position: relative;
-      cursor: ns-resize;
-      touch-action: none;
+    /* Custom Scrollbar for 30-CH Deck */
+    .deck-scroll::-webkit-scrollbar { height: 10px; }
+    .deck-scroll::-webkit-scrollbar-track { background: #0a0d13; border-radius: 999px; }
+    .deck-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
+      border-radius: 999px;
+      border: 2px solid #0a0d13;
     }
-    .rotary-indicator {
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      width: 3px;
-      height: 15px;
-      background: #22d3ee;
-      border-radius: 2px;
-      transform-origin: 50% 23px;
-      transform: translateX(-50%) rotate(0deg);
-      box-shadow: 0 0 6px #22d3ee;
+
+    /* Running Text LED Display */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marqueeScroll 14s linear infinite;
     }
   </style>
 </head>
-<body class="p-2">
+<body class="p-2 sm:p-4">
+  <div class="max-w-[1600px] mx-auto space-y-4">
 
-  <div class="w-full max-w-[1600px] mx-auto flex flex-col gap-2">
-
-    <!-- 1. HEADER BAR -->
-    <header class="bevel-box px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 via-blue-600 to-amber-400 p-[2px] shrink-0 shadow-[0_0_12px_rgba(34,211,238,0.4)]">
-          <div class="w-full h-full rounded-[6px] bg-[#070b12] flex items-center justify-center">
-            <span class="text-sm font-black brand-title">BJ</span>
-          </div>
+    <!-- TOP BRAND HEADER -->
+    <header class="panel-3d rounded-2xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-700 text-slate-950 font-black text-lg sm:text-xl flex items-center justify-center shadow-lg shadow-amber-500/25 border border-yellow-200">
+          RC77
         </div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-2">
-            <h1 class="brand-title text-lg sm:text-xl md:text-2xl font-black tracking-wider uppercase whitespace-nowrap">
-              MIXER DIGITAL BORJU
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-2xl font-black tracking-tight text-amber-300">
+              REZA CAFE77 <span class="text-white">MIXER DIGITAL</span>
             </h1>
-            <span class="flex items-end gap-[2px] h-4">
-              <i class="mini-eq-bar" style="animation-delay:0.0s"></i>
-              <i class="mini-eq-bar" style="animation-delay:0.2s"></i>
-              <i class="mini-eq-bar" style="animation-delay:0.35s"></i>
-              <i class="mini-eq-bar" style="animation-delay:0.12s"></i>
-              <i class="mini-eq-bar" style="animation-delay:0.28s"></i>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse">
+              ● LIVE 30-CH 3D
             </span>
           </div>
-          <span class="text-[9px] sm:text-[10px] font-mono-tech tracking-[0.14em] text-cyan-200/80 uppercase block">
-            PRO 16-CH DSP CONSOLE • KARAOKE &amp; LIVE STREAMING
-          </span>
+          <p class="text-[11px] sm:text-xs text-slate-300/80">
+            LIVE STREAMING • Power Bass &amp; Jernih • 30-Channel Full Control • MP3/MP4/YouTube • Soundcard Plug &amp; Play
+          </p>
         </div>
       </div>
 
-      <!-- Status Pill -->
-      <div class="flex items-center px-3 py-1 rounded bg-[#18110c] border border-amber-500/50">
-        <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400 mr-2 animate-pulse"></span>
-        <span id="statusPillText" class="font-mono-tech text-[10px] font-bold tracking-wider text-amber-200 uppercase">
-          DSP READY
-        </span>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button id="btnStartAudio" type="button" onclick="startAudioEngine()" class="hw-btn on-green px-2.5 py-1.5 rounded text-[10px] sm:text-[11px] font-black uppercase">
-          START AUDIO
+      <!-- Quick System Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnPower" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/30 transition">
+          ⚡ AUDIO ENGINE: OFF
         </button>
-        <button id="btnDemoBeat" type="button" onclick="toggleDemoBeat()" class="hw-btn px-2.5 py-1.5 rounded text-[10px] sm:text-[11px] font-bold uppercase">
-          DEMO BEAT
+        <button id="btnSoundcard" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/30 transition">
+          🔌 SAMBUNG SOUNDCARD / MIC
         </button>
-        <button id="btnDspOn" type="button" onclick="toggleDspOn()" class="hw-btn on-green px-2.5 py-1.5 rounded text-[10px] sm:text-[11px] font-bold uppercase">
-          DSP ON
+        <button id="btnTabYt" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 text-red-200 border border-red-400/40 hover:bg-red-500/30 transition">
+          📺 TAB YT
         </button>
-        <button id="btnSuperDsp" type="button" onclick="toggleSuperDsp()" class="hw-btn px-2.5 py-1.5 rounded text-[10px] sm:text-[11px] font-bold uppercase">
-          SUPER DSP ON
+        <button id="btnToggle3D" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30 transition">
+          🧊 MODE 3D: ON
         </button>
-        <button type="button" onclick="resetConsole()" class="hw-btn px-2.5 py-1.5 rounded text-[10px] sm:text-[11px] font-bold text-amber-200 uppercase">
-          RESET
+        <button id="btnResetAll" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 transition">
+          ↺ RESET
         </button>
       </div>
     </header>
 
-    <!-- 2. TWO SIDE-BY-SIDE COMPACT DIRECT PANELS -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-2">
-      <!-- LEFT: PUTAR LAGU YOUTUBE & MP3 -->
-      <div class="lg:col-span-6 bevel-box p-2.5 flex flex-col gap-2">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
-            <h2 class="text-xs sm:text-sm font-black tracking-wide text-white uppercase">
-              PUTAR LAGU YOUTUBE &amp; MP3
-            </h2>
-          </div>
-          <span class="text-[9px] font-mono-tech text-amber-300">MP3 = FULL DSP</span>
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="hidden px-4 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-100 text-xs font-semibold"></div>
+
+    <!-- MAIN TOP ROW: SPECTRUMS + STABILIZER + PRESETS -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+      <!-- DUAL SPECTRUM (MUSIC & MIC) -->
+      <div class="xl:col-span-5 panel-3d rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs sm:text-sm font-extrabold text-amber-300 tracking-wide">
+            📊 SPECTRUM ANALYZER (MUSIK &amp; MIC REAL-TIME)
+          </h2>
+          <span id="peakBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            STABIL • AMAN
+          </span>
         </div>
 
-        <div class="flex flex-wrap sm:flex-nowrap gap-1.5">
-          <input id="ytUrlInput" type="text" placeholder="Tempel link YouTube (watch?v= / youtu.be/ / shorts/)..." class="flex-1 min-w-[160px] bg-[#06090f] border border-slate-700 focus:border-cyan-400 rounded px-2.5 py-1.5 text-xs text-white outline-none font-mono-tech" />
-          <div class="flex gap-1 shrink-0">
-            <button type="button" onclick="pasteYoutubeLink()" class="hw-btn px-2.5 py-1.5 rounded text-[10px] font-bold text-cyan-200 uppercase">TEMPEL</button>
-            <button type="button" onclick="loadYoutubeVideo()" class="hw-btn on-orange px-3 py-1.5 rounded text-[10px] font-black uppercase">PUTAR</button>
-            <button type="button" onclick="openYoutubeExternal()" class="hw-btn px-2 py-1.5 rounded text-[10px] font-bold text-amber-200 uppercase" title="Buka di tab baru jika Error 150">↗ TAB BARU</button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-black/60 rounded-xl p-2 border border-amber-500/25">
+            <div class="flex justify-between text-[10px] font-bold mb-1">
+              <span class="text-amber-300">SPECTRUM MUSIK</span>
+              <span id="musicDbLabel" class="font-mono text-amber-100">-∞ dB</span>
+            </div>
+            <canvas id="canvasMusic" class="w-full h-24 rounded-lg bg-[#05070b]"></canvas>
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-stretch">
-          <div class="sm:col-span-7 relative w-full aspect-video bg-[#04070b] border border-slate-800 rounded overflow-hidden">
-            <div id="ytPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
-              <div class="text-[11px] font-bold text-slate-300 uppercase">LAYAR KARAOKE YOUTUBE 16:9</div>
-              <div class="text-[9px] text-slate-500 mt-1">Jika Error 150/153, tekan <strong class="text-amber-300">↗ TAB BARU</strong> atau unggah MP3/WAV.</div>
+          <div class="bg-black/60 rounded-xl p-2 border border-cyan-500/25">
+            <div class="flex justify-between text-[10px] font-bold mb-1">
+              <span class="text-cyan-300">SPECTRUM MIC</span>
+              <span id="micDbLabel" class="font-mono text-cyan-100">-∞ dB</span>
             </div>
-            <iframe
-              id="ytFrame"
-              class="hidden w-full h-full"
-              src=""
-              frameborder="0"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
-          </div>
-
-          <div class="sm:col-span-5 bg-[#070c13] border border-slate-800 rounded p-2 flex flex-col justify-between gap-2">
-            <div class="space-y-1.5">
-              <label class="hw-btn on-cyan w-full py-1.5 rounded text-[10px] font-black cursor-pointer uppercase text-center block">
-                ♫ UPLOAD MP3/WAV
-                <input type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" class="hidden" onchange="handleAudioUpload(event)" />
-              </label>
-              <div class="grid grid-cols-2 gap-1">
-                <button id="btnPlayMp3" type="button" onclick="toggleAudioPlayback()" class="hw-btn on-green py-1 rounded text-[10px] font-black uppercase">PLAY</button>
-                <button type="button" onclick="stopAudioPlayback()" class="hw-btn py-1 rounded text-[10px] font-bold text-red-300 uppercase">STOP</button>
-              </div>
-              <div id="uploadedTrackName" class="text-[9px] font-mono-tech text-cyan-200 truncate bg-[#04070b] px-2 py-1 rounded border border-slate-800">
-                Belum ada file lokal
-              </div>
-            </div>
-
-            <div class="space-y-1">
-              <div class="flex justify-between text-[9px] font-mono-tech text-slate-400">
-                <span id="mp3CurTime">0:00</span>
-                <span id="mp3DurTime">0:00</span>
-              </div>
-              <input id="mp3Seek" type="range" min="0" max="100" value="0" class="studio-slider" oninput="seekMp3(this.value)" />
-            </div>
-
-            <div class="space-y-1.5 pt-1 border-t border-slate-800">
-              <button id="btnVocalRem" type="button" onclick="toggleVocalRemover()" class="hw-btn w-full py-1 rounded text-[9px] font-bold uppercase">
-                VOCAL REMOVER: OFF
-              </button>
-              <div>
-                <div class="flex justify-between text-[9px] font-mono-tech text-slate-400 mb-0.5">
-                  <span>PITCH / TEMPO</span>
-                  <span id="pitchValText" class="text-amber-300">1.00x (0 st)</span>
-                </div>
-                <input id="pitchSlider" type="range" min="0.75" max="1.25" step="0.01" value="1" class="studio-slider" oninput="updatePitchTempo(this.value)" />
-              </div>
-            </div>
+            <canvas id="canvasMic" class="w-full h-24 rounded-lg bg-[#05070b]"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT: VOCAL MIC, HARMONY & EFEK KARAOKE -->
-      <div class="lg:col-span-6 bevel-box p-2.5 flex flex-col gap-2">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
-          <div class="flex items-center gap-2">
-            <span id="micDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-            <h2 class="text-xs sm:text-sm font-black tracking-wide text-white uppercase">
-              VOCAL MIC, HARMONY &amp; EFEK KARAOKE
-            </h2>
-          </div>
-          <span class="text-[9px] font-mono-tech text-cyan-300">SAFE BOOT</span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="btnMicMain" type="button" onclick="toggleMicMain()" class="hw-btn px-3 py-2 rounded text-[11px] font-black uppercase shrink-0">
-            ● ON / OFF MIC
-          </button>
-          <div class="flex-1 space-y-1">
-            <div class="flex justify-between text-[9px] font-mono-tech text-slate-400">
-              <span>VOCAL LEVEL</span>
-              <span id="vocalDbText">-inf dB</span>
-            </div>
-            <div class="w-full h-3 bg-[#04070b] border border-slate-800 rounded overflow-hidden p-[2px]">
-              <div id="vocalMeterFill" class="h-full w-0 rounded-[2px] transition-all duration-75" style="background: linear-gradient(90deg, #22c55e 0%, #22d3ee 55%, #f59e0b 82%, #ef4444 100%);"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mic Gain & 3-Band EQ -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#070c13] border border-slate-800 rounded p-2">
-          <div>
-            <div class="flex justify-between text-[9px] font-mono-tech mb-0.5">
-              <span class="font-bold text-slate-300">GAIN</span>
-              <span id="micGainText" class="text-cyan-300">100%</span>
-            </div>
-            <input id="micGainSlider" type="range" min="0" max="200" value="100" class="studio-slider" oninput="updateVocalEq()" />
-          </div>
-          <div>
-            <div class="flex justify-between text-[9px] font-mono-tech mb-0.5">
-              <span class="font-bold text-slate-300">LOW</span>
-              <span id="micLowText" class="text-emerald-300">0 dB</span>
-            </div>
-            <input id="micLowSlider" type="range" min="-12" max="12" value="0" class="studio-slider" oninput="updateVocalEq()" />
-          </div>
-          <div>
-            <div class="flex justify-between text-[9px] font-mono-tech mb-0.5">
-              <span class="font-bold text-slate-300">MID</span>
-              <span id="micMidText" class="text-emerald-300">+2 dB</span>
-            </div>
-            <input id="micMidSlider" type="range" min="-12" max="12" value="2" class="studio-slider" oninput="updateVocalEq()" />
-          </div>
-          <div>
-            <div class="flex justify-between text-[9px] font-mono-tech mb-0.5">
-              <span class="font-bold text-slate-300">HIGH</span>
-              <span id="micHighText" class="text-emerald-300">+2 dB</span>
-            </div>
-            <input id="micHighSlider" type="range" min="-12" max="12" value="2" class="studio-slider" oninput="updateVocalEq()" />
-          </div>
-        </div>
-
-        <!-- Compact VOCAL HARMONY -->
-        <div class="bg-[#070c13] border border-amber-500/30 rounded p-2 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[9px] font-mono-tech font-black text-amber-300 uppercase">VOCAL HARMONY</span>
-            <button id="btnHarmonyOn" type="button" onclick="toggleHarmony()" class="hw-btn px-2.5 py-0.5 rounded text-[9px] font-black uppercase">
-              HARMONY: OFF
+      <!-- OVER-MUSIC STABILIZER & MASTER / MIC VOLUME -->
+      <div class="xl:col-span-4 panel-3d rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs sm:text-sm font-extrabold text-amber-300">
+            🛡 PENSTABIL OVER MUSIK (Power Punch)
+          </h2>
+          <div class="flex gap-1.5">
+            <button id="btnStabil" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-500 text-slate-950">
+              STABIL: ON
+            </button>
+            <button id="btnLimit" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-400 text-slate-950">
+              LIMIT: ON
             </button>
           </div>
-          <div class="grid grid-cols-5 gap-1" id="harmonyModes">
-            <button type="button" onclick="setHarmonyMode('3RD')" data-hm="3RD" class="hw-btn on-orange py-1 rounded text-[8px] font-black uppercase">3RD +4</button>
-            <button type="button" onclick="setHarmonyMode('5TH')" data-hm="5TH" class="hw-btn py-1 rounded text-[8px] font-black uppercase">5TH +7</button>
-            <button type="button" onclick="setHarmonyMode('OCTD')" data-hm="OCTD" class="hw-btn py-1 rounded text-[8px] font-black uppercase">OCT -12</button>
-            <button type="button" onclick="setHarmonyMode('OCTU')" data-hm="OCTU" class="hw-btn py-1 rounded text-[8px] font-black uppercase">OCT +12</button>
-            <button type="button" onclick="setHarmonyMode('DUET')" data-hm="DUET" class="hw-btn py-1 rounded text-[8px] font-black uppercase">DUET</button>
-          </div>
-          <div>
-            <div class="flex justify-between text-[9px] font-mono-tech mb-0.5">
-              <span class="text-slate-300 font-bold">HARMONY MIX</span>
-              <span id="harmonyMixText" class="text-amber-300">30%</span>
-            </div>
-            <input id="harmonyMixSlider" type="range" min="0" max="100" value="30" class="studio-slider" oninput="updateHarmonyParams()" />
-          </div>
         </div>
 
-        <!-- Compact VOCAL FX KARAOKE -->
-        <div class="bg-[#070c13] border border-cyan-500/30 rounded p-2 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[9px] font-mono-tech font-black text-cyan-300 uppercase">VOCAL FX KARAOKE</span>
-            <span id="fxPresetBadge" class="text-[8px] font-mono-tech px-1.5 py-0.5 rounded bg-cyan-950 border border-cyan-500/40 text-cyan-200 uppercase">KARAOKE</span>
+        <div class="space-y-2.5">
+          <div>
+            <div class="flex justify-between text-[11px] font-bold mb-1">
+              <span class="text-amber-200">👑 MASTER VOLUME</span>
+              <span id="masterVal" class="font-mono text-yellow-300">85%</span>
+            </div>
+            <input id="masterSlider" type="range" min="0" max="125" value="85" class="fader-h w-full" />
           </div>
-          <div class="grid grid-cols-4 gap-1" id="vocalFxPresets">
-            <button type="button" onclick="applyVocalFxPreset('CLEAN')" data-fx="CLEAN" class="hw-btn py-1 rounded text-[9px] font-black uppercase">CLEAN</button>
-            <button type="button" onclick="applyVocalFxPreset('HALL')" data-fx="HALL" class="hw-btn py-1 rounded text-[9px] font-black uppercase">HALL</button>
-            <button type="button" onclick="applyVocalFxPreset('ROOM')" data-fx="ROOM" class="hw-btn py-1 rounded text-[9px] font-black uppercase">ROOM</button>
-            <button type="button" onclick="applyVocalFxPreset('PLATE')" data-fx="PLATE" class="hw-btn py-1 rounded text-[9px] font-black uppercase">PLATE</button>
-            <button type="button" onclick="applyVocalFxPreset('ECHO')" data-fx="ECHO" class="hw-btn py-1 rounded text-[9px] font-black uppercase">ECHO</button>
-            <button type="button" onclick="applyVocalFxPreset('KARAOKE')" data-fx="KARAOKE" class="hw-btn on-cyan py-1 rounded text-[9px] font-black uppercase">KARAOKE</button>
-            <button type="button" onclick="applyVocalFxPreset('STUDIO')" data-fx="STUDIO" class="hw-btn py-1 rounded text-[9px] font-black uppercase">STUDIO</button>
-            <button type="button" onclick="applyVocalFxPreset('MEGAPHONE')" data-fx="MEGAPHONE" class="hw-btn py-1 rounded text-[9px] font-black uppercase">MEGA</button>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-bold mb-1">
+              <span class="text-cyan-200">🎤 VOLUME MIC (BOOST)</span>
+              <span id="micVolVal" class="font-mono text-cyan-300">110%</span>
+            </div>
+            <input id="micVolSlider" type="range" min="0" max="150" value="110" class="fader-h w-full" />
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <div>
-              <div class="flex justify-between text-[8px] font-mono-tech mb-0.5">
-                <span class="text-slate-300 font-bold">TIME</span>
-                <span id="fxEchoTimeText" class="text-amber-300">260ms</span>
-              </div>
-              <input id="fxEchoTimeSlider" type="range" min="80" max="650" value="260" class="studio-slider" oninput="updateVocalFxParams()" />
+
+          <div>
+            <div class="flex justify-between text-[11px] font-bold mb-1">
+              <span class="text-rose-200">⚡ THRESHOLD ANTI-OVER</span>
+              <span id="overThreshVal" class="font-mono text-rose-300">-4.0 dB</span>
             </div>
-            <div>
-              <div class="flex justify-between text-[8px] font-mono-tech mb-0.5">
-                <span class="text-slate-300 font-bold">FDBK</span>
-                <span id="fxEchoFbText" class="text-amber-300">34%</span>
+            <input id="overThreshSlider" type="range" min="-24" max="0" step="0.5" value="-4" class="fader-h w-full" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button id="btnAutoBest" type="button" class="flex-1 py-2 rounded-xl text-[11px] font-black bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-lg hover:brightness-110 transition">
+              ⭐ SETELAN TERBAIK (AUTO)
+            </button>
+            <button id="btnToggleEqScreen" type="button" class="px-3 py-2 rounded-xl text-[11px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/30 transition">
+              🎚 LAYAR EQ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRESETS & FLAT MODES -->
+      <div class="xl:col-span-3 panel-3d rounded-2xl p-3 sm:p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs sm:text-sm font-extrabold text-amber-300">🎛 PRESET &amp; MODE FLAT</h2>
+          <span class="text-[9px] text-slate-400">Geser ↔</span>
+        </div>
+        <div id="presetContainer" class="deck-scroll flex gap-1.5 overflow-x-auto pb-2"></div>
+
+        <!-- LAYAR RUNNING TEXT LED DI BAWAH PRESET -->
+        <div class="bg-black/80 border border-amber-500/35 rounded-xl px-2.5 py-2 overflow-hidden shadow-inner">
+          <div class="flex items-center gap-2 overflow-hidden">
+            <span class="shrink-0 w-2 h-2 rounded-full bg-emerald-400 led-dot text-emerald-400 animate-pulse"></span>
+            <div class="overflow-hidden w-full">
+              <div class="marquee-track text-xs font-black tracking-widest text-amber-300 drop-shadow-[0_0_6px_rgba(245,158,11,0.8)]">
+                ★ REZA CAFE77 MIXER DIGITAL ★ LIVE STREAMING 30-CH 3D ★ POWER BASS &amp; JERNIH ★ ANTI-OVER STABILIZER ★
               </div>
-              <input id="fxEchoFbSlider" type="range" min="0" max="75" value="34" class="studio-slider" oninput="updateVocalFxParams()" />
-            </div>
-            <div>
-              <div class="flex justify-between text-[8px] font-mono-tech mb-0.5">
-                <span class="text-slate-300 font-bold">ECHO</span>
-                <span id="fxEchoMixText" class="text-cyan-300">28%</span>
-              </div>
-              <input id="fxEchoMixSlider" type="range" min="0" max="100" value="28" class="studio-slider" oninput="updateVocalFxParams()" />
-            </div>
-            <div>
-              <div class="flex justify-between text-[8px] font-mono-tech mb-0.5">
-                <span class="text-slate-300 font-bold">REVERB</span>
-                <span id="fxReverbMixText" class="text-emerald-300">35%</span>
-              </div>
-              <input id="fxReverbMixSlider" type="range" min="0" max="100" value="35" class="studio-slider" oninput="updateVocalFxParams()" />
-            </div>
-            <div class="col-span-2 sm:col-span-1">
-              <div class="flex justify-between text-[8px] font-mono-tech mb-0.5">
-                <span class="text-slate-300 font-bold">CHORUS</span>
-                <span id="fxChorusMixText" class="text-purple-300">20%</span>
-              </div>
-              <input id="fxChorusMixSlider" type="range" min="0" max="100" value="20" class="studio-slider" oninput="updateVocalFxParams()" />
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAYAR EQ MASTER & KURVA FREKUENSI LENGKAP -->
+    <section id="eqScreenPanel" class="panel-3d rounded-2xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs sm:text-sm font-extrabold text-amber-300">
+          🎚 LAYAR EQ &amp; KURVA FREKUENSI LENGKAP (20Hz – 20kHz)
+        </h2>
+        <span class="text-[10px] font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5 rounded-full">
+          POWER BASS &amp; JERNIH • ANTI-OVER
+        </span>
+      </div>
+      <div class="bg-black/70 rounded-xl p-2 border border-amber-500/25">
+        <canvas id="canvasEqCurve" class="w-full h-32 rounded-lg bg-[#05070b]"></canvas>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-black/50 p-2.5 rounded-xl border border-amber-500/20">
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <span class="text-amber-200">BASS (80Hz)</span>
+            <span id="eqBassVal" class="font-mono text-yellow-300">+3.0 dB</span>
+          </div>
+          <input id="eqBass" type="range" min="-12" max="12" step="0.5" value="3" class="fader-h w-full" />
+        </div>
+        <div class="bg-black/50 p-2.5 rounded-xl border border-cyan-500/20">
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <span class="text-cyan-200">MID (1kHz)</span>
+            <span id="eqMidVal" class="font-mono text-cyan-300">+0.5 dB</span>
+          </div>
+          <input id="eqMid" type="range" min="-12" max="12" step="0.5" value="0.5" class="fader-h w-full" />
+        </div>
+        <div class="bg-black/50 p-2.5 rounded-xl border border-emerald-500/20">
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <span class="text-emerald-200">TREBLE (6.5kHz)</span>
+            <span id="eqTrebleVal" class="font-mono text-emerald-300">+2.5 dB</span>
+          </div>
+          <input id="eqTreble" type="range" min="-12" max="12" step="0.5" value="2.5" class="fader-h w-full" />
         </div>
       </div>
     </section>
 
-    <!-- 3. MIDDLE 4-PANEL DISPLAY -->
-    <section class="grid grid-cols-12 gap-2">
-      <!-- Panel 1: MAIN EQ Curve & RTA -->
-      <div class="col-span-12 md:col-span-5 bevel-box p-2 flex flex-col h-[142px]">
-        <div class="flex items-center justify-between text-[10px] font-mono-tech mb-1">
-          <span class="font-bold text-cyan-300 uppercase">MAIN EQ / RTA</span>
-          <span class="text-slate-400">20Hz – 20kHz</span>
-          <span id="mainDbReadout" class="font-bold text-white">+0.0 dB</span>
+    <!-- MIDDLE ROW: MEDIA PLAYER + VOCAL EFFECTS + SOUNDCARD SFX -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- MEDIA PLAYER (MP3, MP4, YOUTUBE) -->
+      <div class="lg:col-span-5 panel-3d rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs sm:text-sm font-extrabold text-amber-300">🎬 PEMUTAR MEDIA (MP3 • MP4 • YOUTUBE)</h2>
+          <div class="flex gap-1">
+            <button type="button" data-media-tab="mp3" class="media-tab-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950">MP3</button>
+            <button type="button" data-media-tab="mp4" class="media-tab-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-slate-200">MP4</button>
+            <button type="button" data-media-tab="yt" class="media-tab-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-slate-200">YOUTUBE</button>
+          </div>
         </div>
-        <div class="relative flex-1 bg-[#05080d] border border-slate-800 rounded overflow-hidden">
-          <canvas id="eqRtaCanvas" class="w-full h-full block"></canvas>
+        <div id="media-mp3" class="space-y-2">
+          <input id="mp3Input" type="file" accept="audio/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950" />
+          <audio id="audioPlayer" controls class="w-full h-10"></audio>
+        </div>
+        <div id="media-mp4" class="hidden space-y-2">
+          <input id="mp4Input" type="file" accept="video/mp4,video/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950" />
+          <video id="videoPlayer" controls class="w-full max-h-48 rounded-xl bg-black"></video>
+        </div>
+        <div id="media-yt" class="hidden space-y-2">
+          <div class="flex gap-2">
+            <input id="ytUrlInput" type="text" placeholder="Tempel link YouTube di sini..." class="flex-1 px-3 py-1.5 rounded-xl bg-black/60 border border-amber-500/30 text-xs text-white" />
+            <button id="btnLoadYt" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-500 hover:bg-red-400 text-white">PUTAR</button>
+          </div>
+          <div id="ytPlaceholder" class="h-32 rounded-xl bg-black/60 border border-slate-700 flex items-center justify-center text-xs text-slate-400">
+            Video YouTube akan tampil di sini
+          </div>
+          <iframe id="ytFrame" class="hidden w-full h-44 rounded-xl border border-amber-500/30" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
       </div>
 
-      <!-- Panel 2: MIX BUS Stereo RMS/PEAK LED -->
-      <div class="col-span-6 md:col-span-3 bevel-box p-2 flex flex-col justify-between h-[142px]">
-        <div class="flex items-center justify-between text-[10px] font-mono-tech">
-          <span class="font-bold text-emerald-300 uppercase">MIX BUS</span>
-          <span id="clipIndicator" class="px-1.5 rounded bg-slate-800 text-[9px] text-slate-400 font-bold">OK</span>
+      <!-- VOCAL EFFECTS & HARMONY -->
+      <div class="lg:col-span-4 panel-3d rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs sm:text-sm font-extrabold text-cyan-300">🎤 EFEK VOKAL &amp; HARMONY</h2>
+          <span id="activeFxLabel" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-500/30">NORMAL</span>
         </div>
-        <div class="space-y-2 my-auto">
+        <div id="vocalFxButtons" class="deck-scroll flex gap-1.5 overflow-x-auto pb-2"></div>
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <div class="flex justify-between text-[9px] font-mono-tech text-slate-400 mb-0.5">
-              <span>RMS</span><span id="rmsDbText">-inf dB</span>
-            </div>
-            <div id="rmsMeterBar" class="grid gap-[2px] h-4 bg-[#05080d] p-[2px] rounded border border-slate-800"></div>
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-cyan-200">ECHO</span><span id="echoVal" class="font-mono text-cyan-300">25%</span></div>
+            <input id="echoSlider" type="range" min="0" max="100" value="25" class="fader-h w-full" />
           </div>
           <div>
-            <div class="flex justify-between text-[9px] font-mono-tech text-slate-400 mb-0.5">
-              <span>PEAK</span><span id="peakDbText">-inf dB</span>
-            </div>
-            <div id="peakMeterBar" class="grid gap-[2px] h-4 bg-[#05080d] p-[2px] rounded border border-slate-800"></div>
-          </div>
-        </div>
-        <div class="flex justify-between text-[8px] font-mono-tech text-slate-500">
-          <span>-48</span><span>-30</span><span>-18</span><span>-6</span><span>0</span><span class="text-red-400">+3</span>
-        </div>
-      </div>
-
-      <!-- Panel 3: Dual Analog SUB VU -->
-      <div class="col-span-3 md:col-span-2 bevel-box p-2 flex flex-col h-[142px]">
-        <span class="text-[9px] font-mono-tech font-bold text-amber-200 uppercase mb-1 truncate">SUB VU 25–80Hz</span>
-        <div class="flex-1 flex items-stretch gap-1.5 min-h-0">
-          <div class="vu-meter">
-            <span class="absolute top-1 left-1.5 text-[7px] font-bold text-stone-800">L</span>
-            <span class="absolute top-1 right-1.5 text-[7px] font-bold text-red-700">+3</span>
-            <div id="vuNeedleL" class="vu-needle"></div>
-            <div class="vu-pivot"></div>
-          </div>
-          <div class="vu-meter">
-            <span class="absolute top-1 left-1.5 text-[7px] font-bold text-stone-800">R</span>
-            <span class="absolute top-1 right-1.5 text-[7px] font-bold text-red-700">+3</span>
-            <div id="vuNeedleR" class="vu-needle"></div>
-            <div class="vu-pivot"></div>
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-amber-200">REVERB</span><span id="reverbVal" class="font-mono text-amber-300">25%</span></div>
+            <input id="reverbSlider" type="range" min="0" max="100" value="25" class="fader-h w-full" />
           </div>
         </div>
       </div>
 
-      <!-- Panel 4: Interactive Rotary ADJUST Knob -->
-      <div class="col-span-3 md:col-span-2 bevel-box p-2 flex flex-col items-center justify-between h-[142px]">
-        <span class="text-[10px] font-mono-tech font-bold text-cyan-300 uppercase">ADJUST</span>
-        <div id="adjustKnob" class="rotary-knob" title="Geser atas/bawah untuk ubah channel terpilih">
-          <div id="adjustKnobInd" class="rotary-indicator"></div>
+      <!-- SOUNDCARD LIVE SFX -->
+      <div class="lg:col-span-3 panel-3d rounded-2xl p-3 sm:p-4 space-y-3">
+        <h2 class="text-xs sm:text-sm font-extrabold text-amber-300">🔊 EFEK SOUNDCARD (LIVE SFX)</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-sfx="applause" class="sfx-btn py-2 px-2 rounded-xl text-[11px] font-bold text-amber-100">👏 Tepuk Tangan</button>
+          <button type="button" data-sfx="laugh" class="sfx-btn py-2 px-2 rounded-xl text-[11px] font-bold text-amber-100">😂 Ketawa</button>
+          <button type="button" data-sfx="cheer" class="sfx-btn py-2 px-2 rounded-xl text-[11px] font-bold text-amber-100">🎉 Sorak</button>
+          <button type="button" data-sfx="horn" class="sfx-btn py-2 px-2 rounded-xl text-[11px] font-bold text-amber-100">📯 Air Horn</button>
+          <button type="button" data-sfx="ding" class="sfx-btn py-2 px-2 rounded-xl text-[11px] font-bold text-amber-100">🔔 Ding</button>
+          <button type="button" data-sfx="kick" class="sfx-btn py-2 px-2 rounded-xl text-[11px] font-bold text-amber-100">🥁 Bass Kick</button>
         </div>
-        <div class="text-center leading-tight">
-          <div id="adjustTargetName" class="text-[9px] font-mono-tech text-slate-400 truncate max-w-[100px]">MAIN</div>
-          <div id="adjustTargetVal" class="text-[11px] font-mono-tech font-bold text-amber-300">+0.0 dB</div>
+      </div>
+    </div>
+
+    <!-- 3D 30-CHANNEL MIXER DECK -->
+    <section class="studio-3d-stage pt-2 pb-6">
+      <div id="consoleDeck" class="console-3d-deck rounded-3xl p-3 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-amber-500/20 pb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-amber-300 tracking-wide">
+              🎛 KONSOL 3D — 30 CHANNEL LENGKAP (SETELAN PER CHANNEL)
+            </h2>
+            <p class="text-[11px] text-slate-300/75">
+              Geser ke kanan/kiri untuk semua 30 channel. Klik channel mana saja untuk mengatur detailnya di Inspector di bawah.
+            </p>
+          </div>
+          <div id="selectedChBadge" class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs font-bold text-amber-200">
+            Channel Aktif: CH 01 (MIC 1)
+          </div>
+        </div>
+
+        <!-- 30 Channels Horizontal Scroll Deck -->
+        <div id="channelsDeck" class="deck-scroll flex gap-2.5 overflow-x-auto pb-3"></div>
+
+        <!-- SELECTED CHANNEL DETAIL INSPECTOR -->
+        <div class="panel-3d rounded-2xl p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 items-center">
+          <div>
+            <div class="text-[10px] text-amber-300 font-bold">CHANNEL</div>
+            <div id="inspName" class="text-sm font-black text-white">CH 01 • MIC 1</div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span>GAIN</span><span id="inspGainVal" class="font-mono text-amber-300">0 dB</span></div>
+            <input id="inspGain" type="range" min="-12" max="12" value="0" class="fader-h w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span>HIGH EQ</span><span id="inspHighVal" class="font-mono text-amber-300">0 dB</span></div>
+            <input id="inspHigh" type="range" min="-12" max="12" value="0" class="fader-h w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span>MID EQ</span><span id="inspMidVal" class="font-mono text-amber-300">0 dB</span></div>
+            <input id="inspMid" type="range" min="-12" max="12" value="0" class="fader-h w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span>LOW EQ</span><span id="inspLowVal" class="font-mono text-amber-300">0 dB</span></div>
+            <input id="inspLow" type="range" min="-12" max="12" value="0" class="fader-h w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold mb-1"><span>PAN L/R</span><span id="inspPanVal" class="font-mono text-cyan-300">C</span></div>
+            <input id="inspPan" type="range" min="-100" max="100" value="0" class="fader-h w-full" />
+          </div>
+          <div class="flex gap-2 justify-end">
+            <button id="inspMute" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-600">MUTE</button>
+            <button id="inspSolo" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-600">SOLO</button>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- 4. BOTTOM 16-CHANNEL FADER BANK -->
-    <section class="bevel-box p-1">
-      <div id="faderBank" class="fader-bank no-scrollbar"></div>
-    </section>
-
-    <!-- 5. INLINE DIAGNOSTIC / STATUS BAR -->
-    <footer class="bevel-box px-3 py-1.5 flex items-center justify-between text-[10px] font-mono-tech">
-      <span id="diagText" class="text-cyan-200/90 truncate">SIAP: Tekan START AUDIO atau DEMO BEAT untuk menguji suara &amp; VU meter.</span>
-      <span class="text-slate-500 shrink-0 ml-2">SAFE WEB AUDIO</span>
-    </footer>
 
   </div>
 
   <script>
-    // =========================================================================
-    // 1. STATE & CONFIGURATION
-    // =========================================================================
-    const STORAGE_KEY = "MIXER_DIGITAL_BORJU_V2";
-    const LED_COUNT = 18;
-
-    const CHANNELS = [
-      { id: "mic",      name: "MIC LEVEL", unit: "dB", min: -24, max: 12,  val: 0,   on: false, scale: ["+12","0","-12","-24"] },
-      { id: "graphic",  name: "GRAPHIC",   unit: "%",  min: 0,   max: 100, val: 50,  on: true,  scale: ["100","75","50","25","0"] },
-      { id: "eq5",      name: "EQ 5",      unit: "%",  min: 0,   max: 100, val: 50,  on: true,  scale: ["100","75","50","25","0"] },
-      { id: "eq15",     name: "EQ 15",     unit: "%",  min: 0,   max: 100, val: 50,  on: true,  scale: ["100","75","50","25","0"] },
-      { id: "eq10",     name: "EQ 10",     unit: "%",  min: 0,   max: 100, val: 50,  on: true,  scale: ["100","75","50","25","0"] },
-      { id: "eq35",     name: "EQ 35",     unit: "%",  min: 0,   max: 100, val: 50,  on: true,  scale: ["100","75","50","25","0"] },
-      { id: "eq45",     name: "EQ 45",     unit: "%",  min: 0,   max: 100, val: 50,  on: true,  scale: ["100","75","50","25","0"] },
-      { id: "eq60",     name: "EQ 60",     unit: "%",  min: 0,   max: 100, val: 50,  on: true,  scale: ["100","75","50","25","0"] },
-      { id: "param",    name: "PARAM",     unit: "%",  min: 0,   max: 100, val: 100, on: true,  scale: ["100","75","50","25","0"] },
-      { id: "xover",    name: "XOVER",     unit: "%",  min: 0,   max: 100, val: 0,   on: false, scale: ["100","75","50","25","0"] },
-      { id: "low",      name: "LOW",       unit: "dB", min: -12, max: 12,  val: 0,   on: true,  scale: ["+12","+6","0","-6","-12"] },
-      { id: "mid",      name: "MID",       unit: "dB", min: -12, max: 12,  val: 0,   on: true,  scale: ["+12","+6","0","-6","-12"] },
-      { id: "high",     name: "HIGH",      unit: "dB", min: -12, max: 12,  val: 0,   on: true,  scale: ["+12","+6","0","-6","-12"] },
-      { id: "bass",     name: "BASS",      unit: "dB", min: -12, max: 12,  val: 0,   on: true,  scale: ["+12","+6","0","-6","-12"] },
-      { id: "subsonic", name: "SUBSONIC",  unit: "Hz", min: 20,  max: 120, val: 20,  on: false, scale: ["120","90","60","40","OFF"] },
-      { id: "main",     name: "MAIN",      unit: "dB", min: -36, max: 12,  val: 0,   on: true,  scale: ["+12","+6","0","-12","-36"], isMain: true }
+    // ==============================
+    // REZA CAFE77 - STATE & DATA
+    // ==============================
+    const PRESETS = [
+      { id: 'flat', name: 'Flat 0dB', master: 85, mic: 100, high: 0, mid: 0, low: 0, echo: 0, reverb: 0 },
+      { id: 'flat_warm', name: 'Flat Warm', master: 85, mic: 105, high: -1, mid: 0, low: 2, echo: 10, reverb: 15 },
+      { id: 'karaoke', name: 'Karaoke Empuk', master: 92, mic: 120, high: 3, mid: 0, low: 4, echo: 42, reverb: 38 },
+      { id: 'vokal', name: 'Vokal Jernih', master: 90, mic: 125, high: 4, mid: 1.5, low: 1, echo: 25, reverb: 22 },
+      { id: 'dangdut', name: 'Dangdut Power', master: 95, mic: 122, high: 3.5, mid: 2, low: 5.5, echo: 45, reverb: 30 },
+      { id: 'bass', name: 'Bass Horeg', master: 98, mic: 112, high: 3, mid: -1, low: 7.5, echo: 20, reverb: 20 },
+      { id: 'live', name: 'Live Band', master: 92, mic: 115, high: 2.5, mid: 1, low: 3, echo: 18, reverb: 35 },
+      { id: 'dj', name: 'DJ / Dugem', master: 98, mic: 108, high: 4.5, mid: -0.5, low: 7, echo: 35, reverb: 25 },
+      { id: 'pop', name: 'Pop / Akustik', master: 90, mic: 115, high: 2.5, mid: 1, low: 2.5, echo: 24, reverb: 28 },
+      { id: 'ceramah', name: 'Ceramah / MC', master: 88, mic: 128, high: 3.5, mid: 2.5, low: -2, echo: 8, reverb: 10 },
+      { id: 'outdoor', name: 'Outdoor Panggung', master: 100, mic: 125, high: 4, mid: 2, low: 6, echo: 32, reverb: 22 },
+      { id: 'koplo', name: 'Koplo Kendang', master: 96, mic: 120, high: 3.5, mid: 1.5, low: 6.5, echo: 38, reverb: 28 },
+      { id: 'podcast', name: 'Podcast / Radio', master: 88, mic: 124, high: 2, mid: 2, low: 1.5, echo: 0, reverb: 5 },
+      { id: 'studio', name: 'Studio Mastering', master: 90, mic: 110, high: 2, mid: 0.5, low: 2.5, echo: 12, reverb: 18 },
+      { id: 'sholawat', name: 'Sholawat / Hadroh', master: 92, mic: 122, high: 3, mid: 1.5, low: 3.5, echo: 50, reverb: 55 }
     ];
 
-    const VOCAL_FX_PRESETS = {
-      CLEAN:     { echoTime: 180, echoFb: 0,  echoMix: 0,  reverbMix: 0,  chorusMix: 0,  low: 0,   mid: 1,  high: 1,  mega: false },
-      HALL:      { echoTime: 320, echoFb: 28, echoMix: 20, reverbMix: 55, chorusMix: 15, low: 0,   mid: 1,  high: 2,  mega: false },
-      ROOM:      { echoTime: 140, echoFb: 18, echoMix: 12, reverbMix: 25, chorusMix: 5,  low: 0,   mid: 2,  high: 1,  mega: false },
-      PLATE:     { echoTime: 220, echoFb: 22, echoMix: 18, reverbMix: 45, chorusMix: 10, low: -1,  mid: 2,  high: 4,  mega: false },
-      ECHO:      { echoTime: 420, echoFb: 52, echoMix: 48, reverbMix: 18, chorusMix: 0,  low: 0,   mid: 2,  high: 1,  mega: false },
-      KARAOKE:   { echoTime: 260, echoFb: 34, echoMix: 28, reverbMix: 35, chorusMix: 20, low: 0,   mid: 2,  high: 2,  mega: false },
-      STUDIO:    { echoTime: 160, echoFb: 15, echoMix: 14, reverbMix: 22, chorusMix: 28, low: 1,   mid: 2,  high: 3,  mega: false },
-      MEGAPHONE: { echoTime: 190, echoFb: 25, echoMix: 20, reverbMix: 10, chorusMix: 0,  low: -12, mid: 10, high: -6, mega: true }
-    };
+    const VOCAL_FX = [
+      { id: 'normal', label: 'Normal', echo: 15, reverb: 15 },
+      { id: 'karaoke', label: 'Karaoke Pro', echo: 42, reverb: 38 },
+      { id: 'harmony_duet', label: 'Harmony Duet', echo: 36, reverb: 42 },
+      { id: 'harmony_choir', label: 'Harmony Choir', echo: 48, reverb: 62 },
+      { id: 'octave_up', label: 'Octave Up', echo: 25, reverb: 32 },
+      { id: 'octave_down', label: 'Octave Down', echo: 22, reverb: 30 },
+      { id: 'vokal_jernih', label: 'Vokal Jernih', echo: 20, reverb: 24 },
+      { id: 'echo', label: 'Echo Delay', echo: 70, reverb: 20 },
+      { id: 'hall', label: 'Hall Stadium', echo: 30, reverb: 75 },
+      { id: 'studio', label: 'Studio Warm', echo: 12, reverb: 28 },
+      { id: 'robot', label: 'Robot', echo: 10, reverb: 10 },
+      { id: 'radio', label: 'Radio', echo: 5, reverb: 5 },
+      { id: 'bass_vox', label: 'Bass Vox', echo: 20, reverb: 25 }
+    ];
 
-    let selectedChIndex = 15;
-    let dspOn = true;
-    let superDspOn = false;
-    let vocalRemoverOn = false;
-    let harmonyOn = false;
-    let harmonyMode = "3RD";
-    let activeFxPreset = "KARAOKE";
+    const channelLabels = [
+      'MIC 1', 'MIC 2', 'MIC 3', 'MIC 4', 'SOUNDCARD', 'TAB YT', 'MP3', 'MP4',
+      'KICK', 'SNARE', 'HI-HAT', 'BASS', 'GUITAR', 'KEYB', 'PIANO', 'PERC',
+      'SUB L', 'SUB R', 'AUX 1', 'AUX 2', 'FX RET', 'ECHO', 'REVERB', 'CHORUS',
+      'LIVE L', 'LIVE R', 'MON L', 'MON R', 'GROUP A', 'GROUP B'
+    ];
 
-    // Web Audio nodes
+    const channels = Array.from({ length: 30 }, (_, i) => ({
+      id: i + 1,
+      name: channelLabels[i] || `CH ${i + 1}`,
+      fader: i < 8 ? 80 : 65,
+      gain: 0,
+      high: 0,
+      mid: 0,
+      low: 0,
+      pan: 0,
+      mute: false,
+      solo: false
+    }));
+
+    let selectedChIndex = 0;
+    let stabilOn = true;
+    let limitOn = true;
+    let currentFx = 'normal';
+    let is3D = true;
+
+    // Web Audio API Nodes
     let audioCtx = null;
-    let engineReady = false;
-    let subsonicFilter, bassFilter, lowFilter, midFilter, highFilter, compNode, mainGain;
-    let analyser, subAnalyser, micAnalyser;
-    let micStream = null, micSource = null, micGainNode = null;
-    let micLow, micMid, micHigh, megaFilter;
-    let echoDelay, echoFeedback, echoWet;
-    let reverbNode, reverbWet;
-    let chorusDelay, chorusLfo, chorusLfoGain, chorusWet;
-    let harmGain, harmDelay1, harmDelay2, harmLfo1, harmLfo2, harmLfoGain1, harmLfoGain2;
-    let mp3El = new Audio();
-    mp3El.crossOrigin = "anonymous";
-    let mp3Source = null, vocalNotch = null;
-    let demoTimer = null, demoActive = false;
+    let musicAnalyser = null;
+    let micAnalyser = null;
+    let masterGain = null;
+    let micGainNode = null;
+    let musicCompressor = null;
+    let bassFilter = null;
+    let midFilter = null;
+    let trebleFilter = null;
+    let delayNode = null;
+    let delayFeedback = null;
+    let wetGain = null;
+    let micStream = null;
+    let tabStream = null;
+    let audioElementSource = null;
+    let videoElementSource = null;
+    let engineStarted = false;
 
-    function setDiag(msg, type = "info") {
-      const el = document.getElementById("diagText");
-      if (!el) return;
-      el.textContent = msg;
-      el.className = "truncate " + (
-        type === "err" ? "text-red-400" :
-        type === "ok"  ? "text-emerald-300" :
-        type === "warn"? "text-amber-300" : "text-cyan-200/90"
-      );
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(window.__rcToast);
+      window.__rcToast = setTimeout(() => toastEl.classList.add('hidden'), 3200);
     }
 
-    function setStatusPill(text, color = "amber") {
-      const t = document.getElementById("statusPillText");
-      const d = document.getElementById("statusDot");
-      if (t) t.textContent = text;
-      if (d) {
-        d.className = "w-2 h-2 rounded-full mr-2 animate-pulse " + (
-          color === "green" ? "bg-emerald-400" :
-          color === "cyan"  ? "bg-cyan-400" : "bg-amber-400"
-        );
-      }
-    }
-
-    function safeSave() {
+    // Subtle karaoke button click sound on every button press
+    function playBtnClick() {
+      if (!audioCtx || audioCtx.state !== 'running') return;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(CHANNELS.map(({ id, val, on }) => ({ id, val, on }))));
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(990, now + 0.04);
+        g.gain.setValueAtTime(0.03, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
       } catch (_) {}
     }
 
-    function safeLoad() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const arr = JSON.parse(raw);
-        if (!Array.isArray(arr)) return;
-        arr.forEach((saved) => {
-          const ch = CHANNELS.find((c) => c.id === saved.id);
-          if (ch && typeof saved.val === "number") {
-            ch.val = Math.max(ch.min, Math.min(ch.max, saved.val));
-            if (ch.id !== "mic") ch.on = Boolean(saved.on);
-          }
-        });
-      } catch (_) {}
-    }
-
-    function formatValue(ch) {
-      if (ch.unit === "dB") return `${ch.val > 0 ? "+" : ""}${ch.val.toFixed(1)} dB`;
-      if (ch.unit === "Hz") return ch.on ? `${Math.round(ch.val)} Hz` : "OFF";
-      return `${Math.round(ch.val)}%`;
-    }
-
-    function valToPercent(ch) {
-      const norm = (ch.val - ch.min) / (ch.max - ch.min);
-      return `${Math.max(0, Math.min(1, norm)) * 84 + 8}%`;
-    }
-
-    // =========================================================================
-    // 2. UI BUILDERS (LED METERS & 16-CH FADER BANK)
-    // =========================================================================
-    function buildLedMeters() {
-      ["rmsMeterBar", "peakMeterBar"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.style.gridTemplateColumns = `repeat(${LED_COUNT}, minmax(0, 1fr))`;
-        el.innerHTML = "";
-        for (let i = 0; i < LED_COUNT; i++) {
-          const led = document.createElement("div");
-          led.id = `${id === "rmsMeterBar" ? "rms" : "peak"}-led-${i}`;
-          led.className = "h-full rounded-[1px] bg-slate-800/70";
-          el.appendChild(led);
-        }
-      });
-    }
-
-    function buildFaderBank() {
-      const bank = document.getElementById("faderBank");
-      if (!bank) return;
-      bank.innerHTML = "";
-      CHANNELS.forEach((ch, idx) => {
-        const strip = document.createElement("div");
-        strip.id = `ch-strip-${idx}`;
-        strip.className = `ch-strip ${ch.isMain ? "main-strip" : ""} ${idx === selectedChIndex ? "selected" : ""}`;
-
-        const scaleHtml = ch.scale.map((s) => `<span>${s}</span>`).join("");
-        strip.innerHTML = `
-          <div class="text-[8px] font-mono-tech font-bold ${ch.isMain ? "text-red-300" : "text-slate-300"} uppercase truncate w-full text-center">${ch.name}</div>
-          <div id="ch-val-${idx}" class="text-[9px] font-mono-tech font-bold ${ch.isMain ? "text-amber-300" : "text-cyan-300"}">${formatValue(ch)}</div>
-          <div class="flex gap-1 w-full mt-1">
-            <button id="ch-sel-${idx}" type="button" onclick="selectChannel(${idx})" class="hw-btn ${idx === selectedChIndex ? "on-cyan" : ""} flex-1 py-0.5 rounded text-[8px] font-bold">SEL</button>
-            <button id="ch-on-${idx}" type="button" onclick="toggleChannelOn(${idx})" class="hw-btn ${ch.on ? (ch.isMain ? "on-orange" : "on-green") : ""} flex-1 py-0.5 rounded text-[8px] font-bold">${ch.id === "mic" ? "MIC" : "ON"}</button>
-          </div>
-          <div class="fader-slot" id="ch-slot-${idx}">
-            <div class="fader-scale">${scaleHtml}</div>
-            <div class="fader-track"></div>
-            <div id="ch-thumb-${idx}" class="fader-thumb ${ch.isMain ? "red-thumb" : ""}" style="bottom:${valToPercent(ch)}"></div>
-          </div>
-        `;
-        bank.appendChild(strip);
-        bindVerticalFader(document.getElementById(`ch-slot-${idx}`), idx);
-      });
-      syncAdjustKnobUI();
-    }
-
-    function bindVerticalFader(slot, idx) {
-      let dragging = false;
-      const updateFromY = (clientY) => {
-        const ch = CHANNELS[idx];
-        const rect = slot.getBoundingClientRect();
-        const norm = 1 - Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-        ch.val = Math.round((ch.min + norm * (ch.max - ch.min)) * 10) / 10;
-        selectChannel(idx);
-        updateChannelVisual(idx);
-        applyDspParams();
-        safeSave();
-      };
-      slot.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        try { slot.setPointerCapture(e.pointerId); } catch (_) {}
-        updateFromY(e.clientY);
-      });
-      slot.addEventListener("pointermove", (e) => { if (dragging) updateFromY(e.clientY); });
-      slot.addEventListener("pointerup", () => { dragging = false; });
-      slot.addEventListener("pointercancel", () => { dragging = false; });
-    }
-
-    function selectChannel(idx) {
-      selectedChIndex = idx;
-      CHANNELS.forEach((_, i) => {
-        document.getElementById(`ch-strip-${i}`)?.classList.toggle("selected", i === idx);
-        document.getElementById(`ch-sel-${i}`)?.classList.toggle("on-cyan", i === idx);
-      });
-      syncAdjustKnobUI();
-    }
-
-    async function toggleChannelOn(idx) {
-      const ch = CHANNELS[idx];
-      if (ch.id === "mic") {
-        await toggleMicMain();
-        return;
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button')) {
+        playBtnClick();
       }
-      ch.on = !ch.on;
-      const btn = document.getElementById(`ch-on-${idx}`);
-      if (btn) btn.classList.toggle(ch.isMain ? "on-orange" : "on-green", ch.on);
-      updateChannelVisual(idx);
-      applyDspParams();
-      safeSave();
-    }
+    });
 
-    function updateChannelVisual(idx) {
-      const ch = CHANNELS[idx];
-      const valEl = document.getElementById(`ch-val-${idx}`);
-      const thumbEl = document.getElementById(`ch-thumb-${idx}`);
-      if (valEl) valEl.textContent = formatValue(ch);
-      if (thumbEl) thumbEl.style.bottom = valToPercent(ch);
-      if (ch.id === "main") {
-        const m = document.getElementById("mainDbReadout");
-        if (m) m.textContent = formatValue(ch);
-      }
-      if (idx === selectedChIndex) syncAdjustKnobUI();
-    }
-
-    function syncAdjustKnobUI() {
-      const ch = CHANNELS[selectedChIndex];
-      const norm = (ch.val - ch.min) / (ch.max - ch.min);
-      const deg = norm * 270 - 135;
-      const ind = document.getElementById("adjustKnobInd");
-      if (ind) ind.style.transform = `translateX(-50%) rotate(${deg}deg)`;
-      const tn = document.getElementById("adjustTargetName");
-      const tv = document.getElementById("adjustTargetVal");
-      if (tn) tn.textContent = ch.name;
-      if (tv) tv.textContent = formatValue(ch);
-    }
-
-    function bindAdjustKnob() {
-      const knob = document.getElementById("adjustKnob");
-      if (!knob) return;
-      let dragging = false, startY = 0, startVal = 0;
-      knob.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        startY = e.clientY;
-        startVal = CHANNELS[selectedChIndex].val;
-        try { knob.setPointerCapture(e.pointerId); } catch (_) {}
-      });
-      knob.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        const ch = CHANNELS[selectedChIndex];
-        const delta = (startY - e.clientY) / 110;
-        ch.val = Math.round(Math.max(ch.min, Math.min(ch.max, startVal + delta * (ch.max - ch.min))) * 10) / 10;
-        updateChannelVisual(selectedChIndex);
-        applyDspParams();
-        safeSave();
-      });
-      knob.addEventListener("pointerup", () => { dragging = false; });
-      knob.addEventListener("pointercancel", () => { dragging = false; });
-    }
-
-    // =========================================================================
-    // 3. ROCK-SOLID WEB AUDIO API ENGINE
-    // =========================================================================
-    function createImpulseResponse(ctx, duration = 1.9, decay = 2.4) {
-      const rate = ctx.sampleRate;
-      const length = Math.floor(rate * duration);
-      const buffer = ctx.createBuffer(2, length, rate);
-      for (let c = 0; c < 2; c++) {
-        const data = buffer.getChannelData(c);
-        for (let i = 0; i < length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
-        }
-      }
-      return buffer;
-    }
-
-    async function startAudioEngine() {
-      try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) {
-            setDiag("Browser ini tidak mendukung Web Audio API.", "err");
-            return false;
-          }
-          audioCtx = new Ctx();
-
-          // Master DSP Chain
-          subsonicFilter = audioCtx.createBiquadFilter();
-          subsonicFilter.type = "highpass";
-          subsonicFilter.frequency.value = 20;
-
-          bassFilter = audioCtx.createBiquadFilter();
-          bassFilter.type = "lowshelf";
-          bassFilter.frequency.value = 60;
-
-          lowFilter = audioCtx.createBiquadFilter();
-          lowFilter.type = "peaking";
-          lowFilter.frequency.value = 180;
-
-          midFilter = audioCtx.createBiquadFilter();
-          midFilter.type = "peaking";
-          midFilter.frequency.value = 1200;
-
-          highFilter = audioCtx.createBiquadFilter();
-          highFilter.type = "highshelf";
-          highFilter.frequency.value = 6500;
-
-          compNode = audioCtx.createDynamicsCompressor();
-          compNode.threshold.value = -14;
-          compNode.ratio.value = 3;
-
-          mainGain = audioCtx.createGain();
-          mainGain.gain.value = 1.0;
-
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 512;
-
-          subAnalyser = audioCtx.createAnalyser();
-          subAnalyser.fftSize = 256;
-          const subTap = audioCtx.createBiquadFilter();
-          subTap.type = "lowpass";
-          subTap.frequency.value = 80;
-
-          subsonicFilter.connect(bassFilter);
-          bassFilter.connect(lowFilter);
-          lowFilter.connect(midFilter);
-          midFilter.connect(highFilter);
-          highFilter.connect(compNode);
-          compNode.connect(mainGain);
-          mainGain.connect(analyser);
-          mainGain.connect(subTap);
-          subTap.connect(subAnalyser);
-          mainGain.connect(audioCtx.destination);
-
-          // MP3/WAV Element Chain
-          mp3Source = audioCtx.createMediaElementSource(mp3El);
-          vocalNotch = audioCtx.createBiquadFilter();
-          vocalNotch.type = "peaking";
-          vocalNotch.frequency.value = 1350;
-          vocalNotch.Q.value = 0.85;
-          vocalNotch.gain.value = 0;
-          mp3Source.connect(vocalNotch);
-          vocalNotch.connect(subsonicFilter);
-
-          // Vocal Mic Dry + FX + Harmony Chain (safe, zero feedback loop)
-          micGainNode = audioCtx.createGain();
-          micLow = audioCtx.createBiquadFilter(); micLow.type = "lowshelf"; micLow.frequency.value = 160;
-          micMid = audioCtx.createBiquadFilter(); micMid.type = "peaking"; micMid.frequency.value = 1800;
-          micHigh = audioCtx.createBiquadFilter(); micHigh.type = "highshelf"; micHigh.frequency.value = 5000;
-          megaFilter = audioCtx.createBiquadFilter(); megaFilter.type = "allpass"; megaFilter.frequency.value = 1000;
-
-          micAnalyser = audioCtx.createAnalyser();
-          micAnalyser.fftSize = 256;
-
-          // Echo (capped safely below 0.78)
-          echoDelay = audioCtx.createDelay(1.0);
-          echoDelay.delayTime.value = 0.26;
-          echoFeedback = audioCtx.createGain();
-          echoFeedback.gain.value = 0.34;
-          echoWet = audioCtx.createGain();
-          echoWet.gain.value = 0.28;
-          echoDelay.connect(echoFeedback);
-          echoFeedback.connect(echoDelay);
-          echoDelay.connect(echoWet);
-          echoWet.connect(subsonicFilter);
-
-          // Reverb
-          reverbNode = audioCtx.createConvolver();
-          reverbNode.buffer = createImpulseResponse(audioCtx, 1.9, 2.4);
-          reverbWet = audioCtx.createGain();
-          reverbWet.gain.value = 0.35;
-          reverbNode.connect(reverbWet);
-          reverbWet.connect(subsonicFilter);
-
-          // Chorus / Doubler
-          chorusDelay = audioCtx.createDelay(0.1);
-          chorusDelay.delayTime.value = 0.022;
-          chorusLfo = audioCtx.createOscillator();
-          chorusLfo.type = "sine";
-          chorusLfo.frequency.value = 1.5;
-          chorusLfoGain = audioCtx.createGain();
-          chorusLfoGain.gain.value = 0.004;
-          chorusWet = audioCtx.createGain();
-          chorusWet.gain.value = 0.20;
-          chorusLfo.connect(chorusLfoGain);
-          chorusLfoGain.connect(chorusDelay.delayTime);
-          chorusLfo.start();
-          chorusDelay.connect(chorusWet);
-          chorusWet.connect(subsonicFilter);
-
-          // Lightweight Dual-Modulated Vocal Harmony Bus
-          harmGain = audioCtx.createGain();
-          harmGain.gain.value = 0;
-
-          harmDelay1 = audioCtx.createDelay(0.12);
-          harmDelay1.delayTime.value = 0.028;
-          harmLfo1 = audioCtx.createOscillator();
-          harmLfo1.type = "sawtooth";
-          harmLfo1.frequency.value = 3.2;
-          harmLfoGain1 = audioCtx.createGain();
-          harmLfoGain1.gain.value = 0.006;
-          harmLfo1.connect(harmLfoGain1);
-          harmLfoGain1.connect(harmDelay1.delayTime);
-          harmLfo1.start();
-
-          harmDelay2 = audioCtx.createDelay(0.12);
-          harmDelay2.delayTime.value = 0.036;
-          harmLfo2 = audioCtx.createOscillator();
-          harmLfo2.type = "triangle";
-          harmLfo2.frequency.value = 4.5;
-          harmLfoGain2 = audioCtx.createGain();
-          harmLfoGain2.gain.value = 0.004;
-          harmLfo2.connect(harmLfoGain2);
-          harmLfoGain2.connect(harmDelay2.delayTime);
-          harmLfo2.start();
-
-          harmDelay1.connect(harmGain);
-          harmDelay2.connect(harmGain);
-          harmGain.connect(subsonicFilter);
-
-          // Route Mic
-          micGainNode.connect(micLow);
-          micLow.connect(micMid);
-          micMid.connect(micHigh);
-          micHigh.connect(megaFilter);
-          megaFilter.connect(micAnalyser);
-          megaFilter.connect(subsonicFilter); // Dry
-          megaFilter.connect(echoDelay);      // Echo
-          megaFilter.connect(reverbNode);     // Reverb
-          megaFilter.connect(chorusDelay);    // Chorus
-          megaFilter.connect(harmDelay1);     // Harmony 1
-          megaFilter.connect(harmDelay2);     // Harmony 2
-        }
-
-        if (audioCtx.state === "suspended") await audioCtx.resume();
-        engineReady = true;
-
-        const btn = document.getElementById("btnStartAudio");
-        if (btn) {
-          btn.textContent = "AUDIO ACTIVE";
-          btn.classList.remove("on-green");
-          btn.classList.add("on-cyan");
-        }
-        setStatusPill(demoActive ? "DSP DEMO" : "DSP ACTIVE", "green");
-        setDiag("Audio Engine aktif! Tekan DEMO BEAT, PLAY MP3, atau ON/OFF MIC.", "ok");
-        applyDspParams();
-        updateVocalEq();
-        updateVocalFxParams();
-        updateHarmonyParams();
+    function initAudioEngine() {
+      if (engineStarted) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         return true;
-      } catch (err) {
-        setDiag(`Gagal memulai audio: ${err?.message || err}`, "err");
+      }
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioCtx();
+
+        bassFilter = audioCtx.createBiquadFilter();
+        bassFilter.type = 'lowshelf';
+        bassFilter.frequency.value = 85;
+        bassFilter.gain.value = Number(document.getElementById('eqBass').value);
+
+        midFilter = audioCtx.createBiquadFilter();
+        midFilter.type = 'peaking';
+        midFilter.frequency.value = 1000;
+        midFilter.Q.value = 1.0;
+        midFilter.gain.value = Number(document.getElementById('eqMid').value);
+
+        trebleFilter = audioCtx.createBiquadFilter();
+        trebleFilter.type = 'highshelf';
+        trebleFilter.frequency.value = 6500;
+        trebleFilter.gain.value = Number(document.getElementById('eqTreble').value);
+
+        musicCompressor = audioCtx.createDynamicsCompressor();
+        musicCompressor.threshold.value = Number(document.getElementById('overThreshSlider').value);
+        musicCompressor.knee.value = 18;
+        musicCompressor.ratio.value = limitOn ? 12 : 1;
+        musicCompressor.attack.value = 0.003;
+        musicCompressor.release.value = 0.14;
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = Number(document.getElementById('masterSlider').value) / 100;
+
+        musicAnalyser = audioCtx.createAnalyser();
+        musicAnalyser.fftSize = 64;
+
+        micAnalyser = audioCtx.createAnalyser();
+        micAnalyser.fftSize = 64;
+
+        micGainNode = audioCtx.createGain();
+        micGainNode.gain.value = Number(document.getElementById('micVolSlider').value) / 100;
+
+        delayNode = audioCtx.createDelay(1.0);
+        delayNode.delayTime.value = 0.28;
+        delayFeedback = audioCtx.createGain();
+        delayFeedback.gain.value = 0.30;
+        wetGain = audioCtx.createGain();
+        wetGain.gain.value = 0.25;
+
+        // Routing: Sources -> 3-Band Power EQ -> Compressor -> Master -> Analyser -> Speakers
+        bassFilter.connect(midFilter);
+        midFilter.connect(trebleFilter);
+        trebleFilter.connect(musicCompressor);
+        musicCompressor.connect(masterGain);
+        masterGain.connect(musicAnalyser);
+        musicAnalyser.connect(audioCtx.destination);
+
+        // Routing: Mic -> MicGain -> (Dry + Echo Delay) -> Compressor -> Speakers
+        micGainNode.connect(micAnalyser);
+        micAnalyser.connect(musicCompressor);
+        micGainNode.connect(delayNode);
+        delayNode.connect(delayFeedback);
+        delayFeedback.connect(delayNode);
+        delayNode.connect(wetGain);
+        wetGain.connect(musicCompressor);
+
+        // Connect HTML Media Elements safely
+        const audioEl = document.getElementById('audioPlayer');
+        const videoEl = document.getElementById('videoPlayer');
+        if (!audioElementSource) {
+          audioElementSource = audioCtx.createMediaElementSource(audioEl);
+          audioElementSource.connect(bassFilter);
+        }
+        if (!videoElementSource) {
+          videoElementSource = audioCtx.createMediaElementSource(videoEl);
+          videoElementSource.connect(bassFilter);
+        }
+
+        engineStarted = true;
+        document.getElementById('btnPower').textContent = '⚡ AUDIO ENGINE: ON';
+        document.getElementById('btnPower').className = 'px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 border border-emerald-300 transition';
+        showToast('Audio Engine REZA CAFE77 aktif (Power Bass & Jernih)!');
+        return true;
+      } catch (e) {
+        showToast('Gagal memulai audio engine: ' + e.message);
         return false;
       }
     }
 
-    function applyDspParams() {
-      if (!audioCtx || !engineReady) return;
+    document.getElementById('btnPower').addEventListener('click', initAudioEngine);
+
+    // Master EQ Controls
+    const eqBass = document.getElementById('eqBass');
+    const eqMid = document.getElementById('eqMid');
+    const eqTreble = document.getElementById('eqTreble');
+    function updateMasterEq() {
+      const b = Number(eqBass.value);
+      const m = Number(eqMid.value);
+      const t = Number(eqTreble.value);
+      document.getElementById('eqBassVal').textContent = (b > 0 ? '+' : '') + b.toFixed(1) + ' dB';
+      document.getElementById('eqMidVal').textContent = (m > 0 ? '+' : '') + m.toFixed(1) + ' dB';
+      document.getElementById('eqTrebleVal').textContent = (t > 0 ? '+' : '') + t.toFixed(1) + ' dB';
+      if (bassFilter) bassFilter.gain.value = b;
+      if (midFilter) midFilter.gain.value = m;
+      if (trebleFilter) trebleFilter.gain.value = t;
+      drawEqCurve();
+    }
+    [eqBass, eqMid, eqTreble].forEach(el => el.addEventListener('input', updateMasterEq));
+
+    document.getElementById('btnToggleEqScreen').addEventListener('click', () => {
+      document.getElementById('eqScreenPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('btnAutoBest').addEventListener('click', () => {
+      initAudioEngine();
+      masterSlider.value = 95;
+      micVolSlider.value = 122;
+      overThreshSlider.value = -3.5;
+      eqBass.value = 5.5;
+      eqMid.value = 1.5;
+      eqTreble.value = 3.5;
+      document.getElementById('echoSlider').value = 36;
+      document.getElementById('reverbSlider').value = 30;
+      document.getElementById('masterVal').textContent = '95%';
+      document.getElementById('micVolVal').textContent = '122%';
+      document.getElementById('overThreshVal').textContent = '-3.5 dB';
+      if (masterGain) masterGain.gain.value = 0.95;
+      if (micGainNode) micGainNode.gain.value = 1.22;
+      if (musicCompressor) musicCompressor.threshold.value = -3.5;
+      updateMasterEq();
+      updateFxSliders();
+      showToast('⭐ Setelan Terbaik AKTIF: Power Bass nendang, vokal jernih!');
+    });
+
+    // Connect Soundcard / Mic (Plug & Play)
+    document.getElementById('btnSoundcard').addEventListener('click', async () => {
+      if (!initAudioEngine()) return;
       try {
-        const now = audioCtx.currentTime;
-        const getCh = (id) => CHANNELS.find((c) => c.id === id);
-
-        const subCh = getCh("subsonic");
-        subsonicFilter.frequency.setTargetAtTime(dspOn && subCh.on ? subCh.val : 15, now, 0.02);
-
-        const superBass = superDspOn ? 3.0 : 0;
-        const superAir = superDspOn ? 1.8 : 0;
-        bassFilter.gain.setTargetAtTime(dspOn && getCh("bass").on ? getCh("bass").val + superBass : 0, now, 0.02);
-        lowFilter.gain.setTargetAtTime(dspOn && getCh("low").on ? getCh("low").val : 0, now, 0.02);
-        midFilter.gain.setTargetAtTime(dspOn && getCh("mid").on ? getCh("mid").val : 0, now, 0.02);
-        highFilter.gain.setTargetAtTime(dspOn && getCh("high").on ? getCh("high").val + superAir : 0, now, 0.02);
-
-        const mainCh = getCh("main");
-        const lin = mainCh.on ? Math.pow(10, mainCh.val / 20) : 0;
-        mainGain.gain.setTargetAtTime(lin, now, 0.02);
-      } catch (_) {}
-    }
-
-    // =========================================================================
-    // 4. VOCAL MIC, HARMONY & FX KARAOKE
-    // =========================================================================
-    function updateVocalEq() {
-      const g = Number(document.getElementById("micGainSlider").value);
-      const lo = Number(document.getElementById("micLowSlider").value);
-      const mi = Number(document.getElementById("micMidSlider").value);
-      const hi = Number(document.getElementById("micHighSlider").value);
-
-      document.getElementById("micGainText").textContent = `${g}%`;
-      document.getElementById("micLowText").textContent = `${lo > 0 ? "+" : ""}${lo} dB`;
-      document.getElementById("micMidText").textContent = `${mi > 0 ? "+" : ""}${mi} dB`;
-      document.getElementById("micHighText").textContent = `${hi > 0 ? "+" : ""}${hi} dB`;
-
-      if (!audioCtx || !engineReady) return;
-      const now = audioCtx.currentTime;
-      micGainNode.gain.setTargetAtTime(g / 100, now, 0.02);
-      micLow.gain.setTargetAtTime(lo, now, 0.02);
-      micMid.gain.setTargetAtTime(mi, now, 0.02);
-      micHigh.gain.setTargetAtTime(hi, now, 0.02);
-    }
-
-    function toggleHarmony() {
-      harmonyOn = !harmonyOn;
-      const btn = document.getElementById("btnHarmonyOn");
-      btn.textContent = `HARMONY: ${harmonyOn ? "ON" : "OFF"}`;
-      btn.classList.toggle("on-orange", harmonyOn);
-      updateHarmonyParams();
-    }
-
-    function setHarmonyMode(mode) {
-      harmonyMode = mode;
-      document.querySelectorAll("#harmonyModes button").forEach((b) => {
-        b.classList.toggle("on-orange", b.getAttribute("data-hm") === mode);
-      });
-      updateHarmonyParams();
-    }
-
-    function updateHarmonyParams() {
-      const mix = Number(document.getElementById("harmonyMixSlider").value);
-      document.getElementById("harmonyMixText").textContent = `${mix}%`;
-      if (!audioCtx || !engineReady || !harmGain) return;
-
-      const now = audioCtx.currentTime;
-      const modeMap = {
-        "3RD":  { f1: 3.1, d1: 0.0055, f2: 0.0, d2: 0.0 },
-        "5TH":  { f1: 4.8, d1: 0.0068, f2: 0.0, d2: 0.0 },
-        "OCTD": { f1: 1.8, d1: 0.0110, f2: 0.0, d2: 0.0 },
-        "OCTU": { f1: 6.4, d1: 0.0085, f2: 0.0, d2: 0.0 },
-        "DUET": { f1: 3.1, d1: 0.0055, f2: 4.8, d2: 0.0068 }
-      };
-      const cfg = modeMap[harmonyMode] || modeMap["3RD"];
-      harmLfo1.frequency.setTargetAtTime(cfg.f1, now, 0.03);
-      harmLfoGain1.gain.setTargetAtTime(cfg.d1, now, 0.03);
-      harmLfo2.frequency.setTargetAtTime(cfg.f2 || 1.0, now, 0.03);
-      harmLfoGain2.gain.setTargetAtTime(cfg.d2, now, 0.03);
-      harmGain.gain.setTargetAtTime(harmonyOn ? (mix / 100) * 0.65 : 0, now, 0.03);
-    }
-
-    function applyVocalFxPreset(name) {
-      const p = VOCAL_FX_PRESETS[name];
-      if (!p) return;
-      activeFxPreset = name;
-      document.getElementById("fxPresetBadge").textContent = name;
-      document.querySelectorAll("#vocalFxPresets button").forEach((b) => {
-        b.classList.toggle("on-cyan", b.getAttribute("data-fx") === name);
-      });
-      document.getElementById("fxEchoTimeSlider").value = p.echoTime;
-      document.getElementById("fxEchoFbSlider").value = p.echoFb;
-      document.getElementById("fxEchoMixSlider").value = p.echoMix;
-      document.getElementById("fxReverbMixSlider").value = p.reverbMix;
-      document.getElementById("fxChorusMixSlider").value = p.chorusMix;
-      document.getElementById("micLowSlider").value = p.low;
-      document.getElementById("micMidSlider").value = p.mid;
-      document.getElementById("micHighSlider").value = p.high;
-      updateVocalEq();
-      updateVocalFxParams();
-      setDiag(`Efek vokal diset ke preset: ${name}`, "info");
-    }
-
-    function updateVocalFxParams() {
-      const echoTimeMs = Number(document.getElementById("fxEchoTimeSlider").value);
-      const echoFbRaw = Number(document.getElementById("fxEchoFbSlider").value);
-      const echoFbSafe = Math.min(75, Math.max(0, echoFbRaw)); // Cap safely < 0.78
-      const echoMix = Number(document.getElementById("fxEchoMixSlider").value);
-      const reverbMix = Number(document.getElementById("fxReverbMixSlider").value);
-      const chorusMix = Number(document.getElementById("fxChorusMixSlider").value);
-
-      document.getElementById("fxEchoTimeText").textContent = `${echoTimeMs}ms`;
-      document.getElementById("fxEchoFbText").textContent = `${echoFbSafe}%`;
-      document.getElementById("fxEchoMixText").textContent = `${echoMix}%`;
-      document.getElementById("fxReverbMixText").textContent = `${reverbMix}%`;
-      document.getElementById("fxChorusMixText").textContent = `${chorusMix}%`;
-
-      if (!audioCtx || !engineReady) return;
-      const now = audioCtx.currentTime;
-      echoDelay.delayTime.setTargetAtTime(echoTimeMs / 1000, now, 0.03);
-      echoFeedback.gain.setTargetAtTime(echoFbSafe / 100, now, 0.03);
-      echoWet.gain.setTargetAtTime((echoMix / 100) * 0.8, now, 0.03);
-      reverbWet.gain.setTargetAtTime((reverbMix / 100) * 0.75, now, 0.03);
-      chorusWet.gain.setTargetAtTime((chorusMix / 100) * 0.6, now, 0.03);
-
-      const isMega = activeFxPreset === "MEGAPHONE";
-      megaFilter.type = isMega ? "bandpass" : "allpass";
-      megaFilter.frequency.setTargetAtTime(isMega ? 1550 : 1000, now, 0.03);
-      megaFilter.Q.setTargetAtTime(isMega ? 2.2 : 0.7, now, 0.03);
-    }
-
-    async function toggleMicMain() {
-      if (!engineReady) {
-        const ok = await startAudioEngine();
-        if (!ok) return;
-      }
-      const ch = CHANNELS[0];
-      const btn = document.getElementById("btnMicMain");
-      const dot = document.getElementById("micDot");
-
-      if (!ch.on) {
-        try {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            setDiag("Akses mikrofon butuh HTTPS atau Google Chrome.", "err");
-            return;
+        if (micStream) {
+          micStream.getTracks().forEach(t => t.stop());
+        }
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
           }
-          micStream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
-          });
-          micSource = audioCtx.createMediaStreamSource(micStream);
-          micSource.connect(micGainNode);
-          ch.on = true;
-          btn.classList.add("on-red");
-          btn.textContent = "● MIC LIVE";
-          dot.className = "w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444] animate-pulse";
-          document.getElementById("ch-on-0")?.classList.add("on-green");
-          setDiag("Mic AKTIF! Pakai earphone/headset agar bebas dengung/feedback.", "ok");
-        } catch (err) {
-          dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
-          setDiag("Izin mikrofon ditolak/terblokir browser. Buka via HTTPS Chrome.", "err");
-        }
-      } else {
-        try {
-          micSource?.disconnect();
-          micStream?.getTracks().forEach((t) => t.stop());
-        } catch (_) {}
-        micSource = micStream = null;
-        ch.on = false;
-        btn.classList.remove("on-red");
-        btn.textContent = "● ON / OFF MIC";
-        dot.className = "w-2.5 h-2.5 rounded-full bg-slate-600";
-        document.getElementById("ch-on-0")?.classList.remove("on-green");
-        setDiag("Mic dimatikan.", "info");
+        });
+        const src = audioCtx.createMediaStreamSource(micStream);
+        src.connect(micGainNode);
+        showToast('Soundcard / Mic berhasil tersambung!');
+      } catch (e) {
+        showToast('Izin mic ditolak atau perangkat tidak ditemukan.');
       }
-    }
+    });
 
-    // =========================================================================
-    // 5. YOUTUBE EMBED & LOCAL MP3/WAV
-    // =========================================================================
-    function extractYtId(url) {
-      const m = (url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? m[1] : null;
-    }
+    // TAB YT Capture (with clear fallback & auto-switch)
+    document.getElementById('btnTabYt').addEventListener('click', async () => {
+      initAudioEngine();
+      const ytTabBtn = document.querySelector('[data-media-tab="yt"]');
+      if (ytTabBtn) ytTabBtn.click();
 
-    async function pasteYoutubeLink() {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          document.getElementById("ytUrlInput").value = text.trim();
-          setDiag("Link YouTube ditempel.", "info");
-        }
-      } catch (_) {
-        document.getElementById("ytUrlInput").focus();
-        setDiag("Tekan tempel manual pada kolom link YouTube.", "warn");
-      }
-    }
-
-    function loadYoutubeVideo() {
-      const vid = extractYtId(document.getElementById("ytUrlInput").value);
-      if (!vid) {
-        setDiag("Link YouTube tidak valid. Contoh: https://youtu.be/VIDEO_ID", "warn");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        showToast('Mode YouTube dibuka! Tempel link YouTube di kotak pemutar media.');
         return;
       }
-      const frame = document.getElementById("ytFrame");
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.src = `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`;
-      frame.classList.remove("hidden");
-      document.getElementById("ytPlaceholder").classList.add("hidden");
-      setDiag("YouTube dimuat. Jika Error 150/153, tekan ↗ TAB BARU.", "info");
-    }
+      try {
+        tabStream = await navigator.mediaDevices.getDisplayMedia({
+          video: true,
+          audio: true
+        });
+        const audioTracks = tabStream.getAudioTracks();
+        if (audioTracks.length === 0) {
+          showToast('Centang "Share tab audio" saat memilih tab YouTube agar suara masuk ke mixer!');
+          return;
+        }
+        const tabAudioStream = new MediaStream(audioTracks);
+        const tabSrc = audioCtx.createMediaStreamSource(tabAudioStream);
+        tabSrc.connect(bassFilter);
+        showToast('Audio Tab YouTube berhasil masuk ke Mixer!');
+      } catch (e) {
+        showToast('Tab YouTube dibuka di pemutar media. Tempel link YouTube untuk langsung memutar!');
+      }
+    });
 
-    function openYoutubeExternal() {
-      const vid = extractYtId(document.getElementById("ytUrlInput").value);
-      window.open(vid ? `https://www.youtube.com/watch?v=${vid}` : "https://m.youtube.com", "_blank", "noopener,noreferrer");
-    }
+    // Toggle 3D
+    document.getElementById('btnToggle3D').addEventListener('click', () => {
+      is3D = !is3D;
+      const deck = document.getElementById('consoleDeck');
+      deck.classList.toggle('flat-view', !is3D);
+      document.getElementById('btnToggle3D').textContent = is3D ? '🧊 MODE 3D: ON' : '🧊 MODE 3D: FLAT';
+    });
 
-    async function handleAudioUpload(e) {
-      const file = e.target.files?.[0];
+    // Master, Mic & Stabilizer Controls
+    const masterSlider = document.getElementById('masterSlider');
+    const micVolSlider = document.getElementById('micVolSlider');
+    const overThreshSlider = document.getElementById('overThreshSlider');
+
+    masterSlider.addEventListener('input', () => {
+      document.getElementById('masterVal').textContent = masterSlider.value + '%';
+      if (masterGain) masterGain.gain.value = Number(masterSlider.value) / 100;
+    });
+    micVolSlider.addEventListener('input', () => {
+      document.getElementById('micVolVal').textContent = micVolSlider.value + '%';
+      if (micGainNode) micGainNode.gain.value = Number(micVolSlider.value) / 100;
+    });
+    overThreshSlider.addEventListener('input', () => {
+      document.getElementById('overThreshVal').textContent = Number(overThreshSlider.value).toFixed(1) + ' dB';
+      if (musicCompressor) musicCompressor.threshold.value = Number(overThreshSlider.value);
+    });
+
+    document.getElementById('btnStabil').addEventListener('click', (e) => {
+      stabilOn = !stabilOn;
+      e.target.textContent = stabilOn ? 'STABIL: ON' : 'STABIL: OFF';
+      e.target.className = stabilOn
+        ? 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-500 text-slate-950'
+        : 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-700 text-slate-300';
+      if (musicCompressor) musicCompressor.knee.value = stabilOn ? 24 : 2;
+    });
+
+    document.getElementById('btnLimit').addEventListener('click', (e) => {
+      limitOn = !limitOn;
+      e.target.textContent = limitOn ? 'LIMIT: ON' : 'LIMIT: OFF';
+      e.target.className = limitOn
+        ? 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-400 text-slate-950'
+        : 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-700 text-slate-300';
+      if (musicCompressor) musicCompressor.ratio.value = limitOn ? 12 : 1;
+    });
+
+    // Presets (Horizontal Scrollable)
+    const presetContainer = document.getElementById('presetContainer');
+    PRESETS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-black/50 hover:bg-amber-500/20 border border-amber-500/30 text-amber-100 transition whitespace-nowrap';
+      btn.textContent = p.name;
+      btn.addEventListener('click', () => {
+        masterSlider.value = p.master;
+        micVolSlider.value = p.mic;
+        eqBass.value = p.low;
+        eqMid.value = p.mid;
+        eqTreble.value = p.high;
+        document.getElementById('masterVal').textContent = p.master + '%';
+        document.getElementById('micVolVal').textContent = p.mic + '%';
+        if (masterGain) masterGain.gain.value = p.master / 100;
+        if (micGainNode) micGainNode.gain.value = p.mic / 100;
+        updateMasterEq();
+        channels.forEach(ch => {
+          ch.high = p.high; ch.mid = p.mid; ch.low = p.low;
+        });
+        document.getElementById('echoSlider').value = p.echo;
+        document.getElementById('reverbSlider').value = p.reverb;
+        updateFxSliders();
+        updateInspector();
+        showToast(`Preset "${p.name}" diterapkan ke seluruh mixer.`);
+      });
+      presetContainer.appendChild(btn);
+    });
+
+    // Vocal Effects Buttons (Horizontal Scrollable)
+    const vocalFxContainer = document.getElementById('vocalFxButtons');
+    VOCAL_FX.forEach(fx => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-black/55 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-100 transition whitespace-nowrap';
+      btn.textContent = fx.label;
+      btn.addEventListener('click', () => {
+        currentFx = fx.id;
+        document.getElementById('activeFxLabel').textContent = fx.label.toUpperCase();
+        document.getElementById('echoSlider').value = fx.echo;
+        document.getElementById('reverbSlider').value = fx.reverb;
+        updateFxSliders();
+        showToast(`Efek vokal "${fx.label}" aktif!`);
+      });
+      vocalFxContainer.appendChild(btn);
+    });
+
+    function updateFxSliders() {
+      const echo = Number(document.getElementById('echoSlider').value);
+      const reverb = Number(document.getElementById('reverbSlider').value);
+      document.getElementById('echoVal').textContent = echo + '%';
+      document.getElementById('reverbVal').textContent = reverb + '%';
+      if (delayFeedback) delayFeedback.gain.value = Math.min(0.75, echo / 130);
+      if (wetGain) wetGain.gain.value = Math.min(0.85, reverb / 100);
+    }
+    document.getElementById('echoSlider').addEventListener('input', updateFxSliders);
+    document.getElementById('reverbSlider').addEventListener('input', updateFxSliders);
+
+    // Media Player Tabs
+    document.querySelectorAll('.media-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.mediaTab;
+        document.querySelectorAll('.media-tab-btn').forEach(b => {
+          b.className = b === btn
+            ? 'media-tab-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950'
+            : 'media-tab-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-slate-200';
+        });
+        ['mp3', 'mp4', 'yt'].forEach(id => {
+          document.getElementById('media-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    document.getElementById('mp3Input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
       if (!file) return;
-      try {
-        if (!engineReady) await startAudioEngine();
-        mp3El.src = URL.createObjectURL(file);
-        document.getElementById("uploadedTrackName").textContent = file.name;
-        await mp3El.play();
-        document.getElementById("btnPlayMp3").textContent = "PAUSE";
-        setDiag(`Memutar file lokal (FULL DSP): ${file.name}`, "ok");
-      } catch (err) {
-        setDiag("Gagal memutar file audio lokal.", "err");
-      }
-    }
-
-    async function toggleAudioPlayback() {
-      if (!mp3El.src) {
-        setDiag("Unggah file MP3/WAV terlebih dahulu, atau tekan DEMO BEAT.", "warn");
-        return;
-      }
-      try {
-        if (!engineReady) await startAudioEngine();
-        if (mp3El.paused) {
-          await mp3El.play();
-          document.getElementById("btnPlayMp3").textContent = "PAUSE";
-        } else {
-          mp3El.pause();
-          document.getElementById("btnPlayMp3").textContent = "PLAY";
-        }
-      } catch (_) {}
-    }
-
-    function stopAudioPlayback() {
-      try {
-        mp3El.pause();
-        mp3El.currentTime = 0;
-        document.getElementById("btnPlayMp3").textContent = "PLAY";
-        document.getElementById("mp3Seek").value = "0";
-      } catch (_) {}
-    }
-
-    function seekMp3(val) {
-      if (!mp3El.duration) return;
-      mp3El.currentTime = (Number(val) / 100) * mp3El.duration;
-    }
-
-    function fmtTime(sec) {
-      const s = Math.floor(sec || 0);
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    }
-
-    mp3El.addEventListener("timeupdate", () => {
-      if (!mp3El.duration) return;
-      document.getElementById("mp3Seek").value = String((mp3El.currentTime / mp3El.duration) * 100);
-      document.getElementById("mp3CurTime").textContent = fmtTime(mp3El.currentTime);
-      document.getElementById("mp3DurTime").textContent = fmtTime(mp3El.duration);
+      initAudioEngine();
+      const player = document.getElementById('audioPlayer');
+      player.src = URL.createObjectURL(file);
+      player.play().catch(() => {});
+      showToast('Memutar MP3: ' + file.name);
     });
 
-    function toggleVocalRemover() {
-      vocalRemoverOn = !vocalRemoverOn;
-      const btn = document.getElementById("btnVocalRem");
-      btn.classList.toggle("on-cyan", vocalRemoverOn);
-      btn.textContent = `VOCAL REMOVER: ${vocalRemoverOn ? "ON" : "OFF"}`;
-      if (vocalNotch && audioCtx) {
-        vocalNotch.gain.setTargetAtTime(vocalRemoverOn ? -18 : 0, audioCtx.currentTime, 0.03);
-      }
-    }
+    document.getElementById('mp4Input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      initAudioEngine();
+      const player = document.getElementById('videoPlayer');
+      player.src = URL.createObjectURL(file);
+      player.play().catch(() => {});
+      showToast('Memutar MP4: ' + file.name);
+    });
 
-    function updatePitchTempo(val) {
-      const rate = Number(val);
-      mp3El.playbackRate = rate;
-      const st = Math.round(12 * Math.log2(rate));
-      document.getElementById("pitchValText").textContent = `${rate.toFixed(2)}x (${st >= 0 ? "+" : ""}${st} st)`;
-    }
-
-    // =========================================================================
-    // 6. DEMO BEAT (KICK / SNARE / HIHAT / BASS)
-    // =========================================================================
-    async function toggleDemoBeat() {
-      if (!engineReady) {
-        const ok = await startAudioEngine();
-        if (!ok) return;
-      }
-      const btn = document.getElementById("btnDemoBeat");
-      if (demoActive) {
-        clearInterval(demoTimer);
-        demoActive = false;
-        btn.classList.remove("on-cyan");
-        setStatusPill("DSP ACTIVE", "green");
-        setDiag("Demo beat dihentikan.", "info");
+    document.getElementById('btnLoadYt').addEventListener('click', () => {
+      const raw = document.getElementById('ytUrlInput').value.trim();
+      const match = raw.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      if (!match) {
+        showToast('Link YouTube tidak valid.');
         return;
       }
-      demoActive = true;
-      btn.classList.add("on-cyan");
-      setStatusPill("DSP DEMO", "cyan");
-      setDiag("DEMO BEAT berputar! Cek suara, RTA, RMS/PEAK, dan jarum SUB VU.", "ok");
-      let step = 0;
-      const bassNotes = [55, 55, 65.4, 55, 49, 49, 61.7, 55];
+      const frame = document.getElementById('ytFrame');
+      frame.src = `https://www.youtube.com/embed/${match[1]}?autoplay=1`;
+      frame.classList.remove('hidden');
+      document.getElementById('ytPlaceholder').classList.add('hidden');
+      showToast('Video YouTube dimuat!');
+    });
 
-      demoTimer = setInterval(() => {
-        if (!audioCtx || audioCtx.state !== "running") return;
-        const now = audioCtx.currentTime;
-
-        // Kick on 0, 2, 4, 6
-        if (step % 2 === 0) {
+    // Built-in Web Audio SFX Synthesizer (Zero external files)
+    function playSfx(type) {
+      if (!initAudioEngine()) return;
+      const now = audioCtx.currentTime;
+      if (type === 'kick') {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+        g.gain.setValueAtTime(0.8, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(now); osc.stop(now + 0.32);
+      } else if (type === 'ding') {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+        g.gain.setValueAtTime(0.28, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(now); osc.stop(now + 0.68);
+      } else if (type === 'horn') {
+        [349, 440, 523].forEach(freq => {
           const osc = audioCtx.createOscillator();
           const g = audioCtx.createGain();
-          osc.frequency.setValueAtTime(145, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-          g.gain.setValueAtTime(0.55, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          osc.connect(g);
-          g.connect(subsonicFilter);
-          osc.start(now);
-          osc.stop(now + 0.25);
+          osc.type = 'sawtooth';
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+          osc.connect(g); g.connect(masterGain);
+          osc.start(now); osc.stop(now + 0.72);
+        });
+      } else if (type === 'applause' || type === 'cheer') {
+        const dur = type === 'cheer' ? 1.4 : 1.1;
+        const bufSize = audioCtx.sampleRate * dur;
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          const burst = type === 'applause' ? (Math.sin(i / 650) > 0.2 ? 1 : 0.35) : 1;
+          data[i] = (Math.random() * 2 - 1) * burst * 0.4;
         }
-
-        // Snare on 2, 6
-        if (step === 2 || step === 6) {
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = type === 'cheer' ? 1100 : 1800;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.01, now);
+        g.gain.linearRampToValueAtTime(0.35, now + 0.15);
+        g.gain.exponentialRampToValueAtTime(0.01, now + dur);
+        noise.connect(filter); filter.connect(g); g.connect(masterGain);
+        noise.start(now);
+      } else if (type === 'laugh') {
+        for (let i = 0; i < 5; i++) {
+          const t = now + i * 0.13;
           const osc = audioCtx.createOscillator();
           const g = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(90, now + 0.09);
-          g.gain.setValueAtTime(0.22, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-          osc.connect(g);
-          g.connect(subsonicFilter);
-          osc.start(now);
-          osc.stop(now + 0.12);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320 + (i % 2) * 80, t);
+          osc.frequency.linearRampToValueAtTime(220, t + 0.1);
+          g.gain.setValueAtTime(0.22, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+          osc.connect(g); g.connect(masterGain);
+          osc.start(t); osc.stop(t + 0.12);
         }
-
-        // Bassline
-        const bOsc = audioCtx.createOscillator();
-        const bG = audioCtx.createGain();
-        bOsc.type = "sawtooth";
-        bOsc.frequency.setValueAtTime(bassNotes[step], now);
-        bG.gain.setValueAtTime(0.11, now);
-        bG.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-        bOsc.connect(bG);
-        bG.connect(subsonicFilter);
-        bOsc.start(now);
-        bOsc.stop(now + 0.21);
-
-        // Hi-Hat
-        const hat = audioCtx.createOscillator();
-        const hg = audioCtx.createGain();
-        hat.type = "square";
-        hat.frequency.setValueAtTime(step % 2 === 1 ? 4800 : 3200, now);
-        hg.gain.setValueAtTime(0.035, now);
-        hg.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-        hat.connect(hg);
-        hg.connect(subsonicFilter);
-        hat.start(now);
-        hat.stop(now + 0.045);
-
-        step = (step + 1) % 8;
-      }, 240);
+      }
+      showToast(`Efek Soundcard "${type.toUpperCase()}" diputar!`);
     }
 
-    function toggleDspOn() {
-      dspOn = !dspOn;
-      document.getElementById("btnDspOn").classList.toggle("on-green", dspOn);
-      applyDspParams();
-    }
+    document.querySelectorAll('[data-sfx]').forEach(btn => {
+      btn.addEventListener('click', () => playSfx(btn.dataset.sfx));
+    });
 
-    function toggleSuperDsp() {
-      superDspOn = !superDspOn;
-      document.getElementById("btnSuperDsp").classList.toggle("on-cyan", superDspOn);
-      applyDspParams();
-    }
-
-    function resetConsole() {
-      CHANNELS.forEach((ch, idx) => {
-        if (ch.id === "mic") ch.val = 0;
-        else if (ch.id === "param") ch.val = 100;
-        else if (ch.id === "xover") ch.val = 0;
-        else if (ch.id === "subsonic") { ch.val = 20; ch.on = false; }
-        else if (ch.unit === "%") ch.val = 50;
-        else ch.val = 0;
-        updateChannelVisual(idx);
+    // Render 30-Channel Deck
+    const deckEl = document.getElementById('channelsDeck');
+    function renderChannels() {
+      deckEl.innerHTML = '';
+      channels.forEach((ch, idx) => {
+        const num = String(ch.id).padStart(2, '0');
+        const strip = document.createElement('div');
+        strip.className = `channel-strip ${idx === selectedChIndex ? 'selected' : ''} rounded-2xl p-2 min-w-[76px] flex flex-col items-center gap-2 shrink-0 cursor-pointer`;
+        strip.innerHTML = `
+          <div class="w-full text-center">
+            <div class="text-[10px] font-black text-amber-300">CH ${num}</div>
+            <div class="text-[9px] font-bold text-slate-300 truncate">${ch.name}</div>
+          </div>
+          <div class="flex gap-1">
+            <button type="button" data-action="mute" data-idx="${idx}" class="w-7 h-5 rounded text-[9px] font-black ${ch.mute ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300'}">M</button>
+            <button type="button" data-action="solo" data-idx="${idx}" class="w-7 h-5 rounded text-[9px] font-black ${ch.solo ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">S</button>
+          </div>
+          <div class="text-[9px] font-mono text-cyan-300">G:${ch.gain > 0 ? '+' + ch.gain : ch.gain}</div>
+          <div class="h-28 w-10 flex items-center justify-center relative">
+            <input type="range" min="0" max="100" value="${ch.fader}" data-action="fader" data-idx="${idx}" class="fader-v" />
+          </div>
+          <div class="text-[10px] font-mono font-bold text-amber-200">${ch.fader}%</div>
+        `;
+        strip.addEventListener('click', (e) => {
+          if (e.target.dataset.action) return;
+          selectedChIndex = idx;
+          renderChannels();
+          updateInspector();
+        });
+        strip.querySelector('[data-action="mute"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          ch.mute = !ch.mute;
+          renderChannels();
+          updateInspector();
+        });
+        strip.querySelector('[data-action="solo"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          ch.solo = !ch.solo;
+          renderChannels();
+          updateInspector();
+        });
+        strip.querySelector('[data-action="fader"]').addEventListener('input', (e) => {
+          ch.fader = Number(e.target.value);
+          e.target.parentElement.nextElementSibling.textContent = ch.fader + '%';
+        });
+        deckEl.appendChild(strip);
       });
-      applyDspParams();
-      safeSave();
-      setDiag("Konsol direset ke posisi default.", "info");
     }
 
-    // =========================================================================
-    // 7. REAL-TIME METERS & EQ/RTA CANVAS
-    // =========================================================================
-    function renderMetersAndCanvas() {
-      try {
-        const canvas = document.getElementById("eqRtaCanvas");
-        if (canvas) {
-          const rect = canvas.getBoundingClientRect();
-          if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-            canvas.width = Math.max(200, Math.floor(rect.width));
-            canvas.height = Math.max(60, Math.floor(rect.height));
-          }
-          const ctx = canvas.getContext("2d");
-          const w = canvas.width, h = canvas.height;
-          ctx.clearRect(0, 0, w, h);
+    function updateInspector() {
+      const ch = channels[selectedChIndex];
+      const num = String(ch.id).padStart(2, '0');
+      document.getElementById('selectedChBadge').textContent = `Channel Aktif: CH ${num} (${ch.name})`;
+      document.getElementById('inspName').textContent = `CH ${num} • ${ch.name}`;
+      document.getElementById('inspGain').value = ch.gain;
+      document.getElementById('inspHigh').value = ch.high;
+      document.getElementById('inspMid').value = ch.mid;
+      document.getElementById('inspLow').value = ch.low;
+      document.getElementById('inspPan').value = ch.pan;
 
-          ctx.strokeStyle = "rgba(100,116,139,0.22)";
-          ctx.lineWidth = 1;
-          for (let i = 1; i < 4; i++) {
-            const y = (h / 4) * i;
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-          }
-          for (let i = 1; i < 8; i++) {
-            const x = (w / 8) * i;
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-          }
+      document.getElementById('inspGainVal').textContent = (ch.gain > 0 ? '+' : '') + ch.gain + ' dB';
+      document.getElementById('inspHighVal').textContent = (ch.high > 0 ? '+' : '') + ch.high + ' dB';
+      document.getElementById('inspMidVal').textContent = (ch.mid > 0 ? '+' : '') + ch.mid + ' dB';
+      document.getElementById('inspLowVal').textContent = (ch.low > 0 ? '+' : '') + ch.low + ' dB';
+      document.getElementById('inspPanVal').textContent = ch.pan === 0 ? 'C' : (ch.pan < 0 ? `L${Math.abs(ch.pan)}` : `R${ch.pan}`);
 
-          if (analyser && engineReady) {
-            const bins = new Uint8Array(analyser.frequencyBinCount);
-            analyser.getByteFrequencyData(bins);
-            const barCount = 44;
-            const bw = w / barCount;
-            for (let i = 0; i < barCount; i++) {
-              const idx = Math.floor(Math.pow(i / barCount, 1.55) * (bins.length * 0.82));
-              const mag = bins[idx] / 255;
-              const bh = mag * h * 0.92;
-              const grad = ctx.createLinearGradient(0, h, 0, h - bh);
-              grad.addColorStop(0, "rgba(34,197,94,0.45)");
-              grad.addColorStop(1, "rgba(34,211,238,0.65)");
-              ctx.fillStyle = grad;
-              ctx.fillRect(i * bw + 1, h - bh, Math.max(2, bw - 2), bh);
-            }
-
-            const timeData = new Float32Array(analyser.fftSize);
-            analyser.getFloatTimeDomainData(timeData);
-            let sumSq = 0, peak = 0;
-            for (let i = 0; i < timeData.length; i++) {
-              const s = Math.abs(timeData[i]);
-              sumSq += s * s;
-              if (s > peak) peak = s;
-            }
-            const rms = Math.sqrt(sumSq / timeData.length);
-            const rmsLit = Math.min(LED_COUNT, Math.round(rms * 38));
-            const peakLit = Math.min(LED_COUNT, Math.round(peak * 24));
-            for (let i = 0; i < LED_COUNT; i++) {
-              const col = i < 11 ? "#22c55e" : i < 15 ? "#f59e0b" : "#ef4444";
-              const rEl = document.getElementById(`rms-led-${i}`);
-              const pEl = document.getElementById(`peak-led-${i}`);
-              if (rEl) rEl.style.background = i < rmsLit ? col : "rgba(30,41,59,0.7)";
-              if (pEl) pEl.style.background = i < peakLit ? col : "rgba(30,41,59,0.7)";
-            }
-            document.getElementById("rmsDbText").textContent = rms > 0.001 ? `${(20 * Math.log10(rms)).toFixed(1)} dB` : "-inf dB";
-            document.getElementById("peakDbText").textContent = peak > 0.001 ? `${(20 * Math.log10(peak)).toFixed(1)} dB` : "-inf dB";
-            const clipEl = document.getElementById("clipIndicator");
-            clipEl.textContent = peak > 0.92 ? "CLIP" : "OK";
-            clipEl.style.background = peak > 0.92 ? "#ef4444" : "#1e293b";
-            clipEl.style.color = peak > 0.92 ? "#fff" : "#94a3b8";
-
-            const subBins = new Uint8Array(subAnalyser.frequencyBinCount);
-            subAnalyser.getByteFrequencyData(subBins);
-            const subEnergy = (subBins[1] + subBins[2] + subBins[3] + subBins[4]) / (4 * 255);
-            document.getElementById("vuNeedleL").style.transform = `rotate(${-42 + subEnergy * 78}deg)`;
-            document.getElementById("vuNeedleR").style.transform = `rotate(${-42 + Math.min(1, subEnergy * 1.06) * 78}deg)`;
-
-            if (micAnalyser && CHANNELS[0].on) {
-              const mData = new Float32Array(micAnalyser.fftSize);
-              micAnalyser.getFloatTimeDomainData(mData);
-              let mPeak = 0;
-              for (let i = 0; i < mData.length; i++) {
-                const s = Math.abs(mData[i]);
-                if (s > mPeak) mPeak = s;
-              }
-              document.getElementById("vocalMeterFill").style.width = `${Math.min(100, mPeak * 150)}%`;
-              document.getElementById("vocalDbText").textContent = mPeak > 0.001 ? `${(20 * Math.log10(mPeak)).toFixed(1)} dB` : "-inf dB";
-            } else {
-              document.getElementById("vocalMeterFill").style.width = "0%";
-              document.getElementById("vocalDbText").textContent = "-inf dB";
-            }
-          }
-
-          const bassVal = CHANNELS.find((c) => c.id === "bass").val;
-          const lowVal = CHANNELS.find((c) => c.id === "low").val;
-          const midVal = CHANNELS.find((c) => c.id === "mid").val;
-          const highVal = CHANNELS.find((c) => c.id === "high").val;
-          const pts = [[0, bassVal], [0.16, bassVal * 0.9], [0.32, lowVal], [0.52, midVal], [0.76, highVal * 0.85], [1, highVal]];
-          ctx.beginPath();
-          pts.forEach(([nx, db], i) => {
-            const x = nx * w;
-            const y = h / 2 - (db / 14) * (h * 0.42);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          ctx.strokeStyle = "#ff5722";
-          ctx.lineWidth = 2.2;
-          ctx.stroke();
-        }
-      } catch (_) {}
-      requestAnimationFrame(renderMetersAndCanvas);
+      document.getElementById('inspMute').className = ch.mute
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500 text-white border border-rose-300'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-600';
+      document.getElementById('inspSolo').className = ch.solo
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 border border-yellow-200'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-600';
     }
 
-    window.addEventListener("load", () => {
-      safeLoad();
-      buildLedMeters();
-      buildFaderBank();
-      bindAdjustKnob();
-      renderMetersAndCanvas();
+    ['Gain', 'High', 'Mid', 'Low', 'Pan'].forEach(k => {
+      document.getElementById('insp' + k).addEventListener('input', (e) => {
+        channels[selectedChIndex][k.toLowerCase()] = Number(e.target.value);
+        updateInspector();
+        renderChannels();
+      });
     });
+    document.getElementById('inspMute').addEventListener('click', () => {
+      channels[selectedChIndex].mute = !channels[selectedChIndex].mute;
+      updateInspector();
+      renderChannels();
+    });
+    document.getElementById('inspSolo').addEventListener('click', () => {
+      channels[selectedChIndex].solo = !channels[selectedChIndex].solo;
+      updateInspector();
+      renderChannels();
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      channels.forEach((ch, i) => {
+        ch.fader = i < 8 ? 80 : 65;
+        ch.gain = 0; ch.high = 0; ch.mid = 0; ch.low = 0; ch.pan = 0;
+        ch.mute = false; ch.solo = false;
+      });
+      masterSlider.value = 85;
+      micVolSlider.value = 110;
+      document.getElementById('masterVal').textContent = '85%';
+      document.getElementById('micVolVal').textContent = '110%';
+      renderChannels();
+      updateInspector();
+      showToast('Semua 30 channel di-reset ke posisi standar.');
+    });
+
+    // Spectrum Analyzer Rendering
+    const musicCanvas = document.getElementById('canvasMusic');
+    const micCanvas = document.getElementById('canvasMic');
+    const mCtx = musicCanvas.getContext('2d');
+    const cCtx = micCanvas.getContext('2d');
+
+    function resizeCanvases() {
+      [musicCanvas, micCanvas].forEach(c => {
+        c.width = c.clientWidth || 300;
+        c.height = c.clientHeight || 96;
+      });
+      const curveCanvas = document.getElementById('canvasEqCurve');
+      if (curveCanvas) {
+        curveCanvas.width = curveCanvas.clientWidth || 600;
+        curveCanvas.height = curveCanvas.clientHeight || 128;
+        drawEqCurve();
+      }
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    function drawEqCurve() {
+      const c = document.getElementById('canvasEqCurve');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width;
+      const h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 6; i++) {
+        const y = (h / 6) * i;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      const freqs = ['20Hz', '63Hz', '160Hz', '400Hz', '1kHz', '3.5kHz', '8kHz', '16kHz'];
+      ctx.fillStyle = 'rgba(203, 213, 225, 0.65)';
+      ctx.font = '10px Inter, sans-serif';
+      freqs.forEach((f, idx) => {
+        const x = (w / (freqs.length - 1)) * idx;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h - 14); ctx.stroke();
+        ctx.fillText(f, Math.min(w - 34, Math.max(4, x - 12)), h - 3);
+      });
+
+      // Center 0 dB line
+      const midY = (h - 14) / 2;
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+      ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+
+      const b = Number(eqBass.value);
+      const m = Number(eqMid.value);
+      const t = Number(eqTreble.value);
+
+      // Draw EQ curve
+      ctx.beginPath();
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, '#f59e0b');
+      grad.addColorStop(0.5, '#22d3ee');
+      grad.addColorStop(1, '#10b981');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 3;
+
+      for (let x = 0; x <= w; x += 4) {
+        const norm = x / w; // 0..1 across 20Hz..20kHz
+        const lowGain = b * Math.exp(-Math.pow((norm - 0.16) / 0.16, 2));
+        const midGain = m * Math.exp(-Math.pow((norm - 0.52) / 0.18, 2));
+        const highGain = t * Math.exp(-Math.pow((norm - 0.84) / 0.18, 2));
+        const totalDb = Math.max(-12, Math.min(12, lowGain + midGain + highGain));
+        const y = midY - (totalDb / 12) * (midY - 8);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    function drawSpectrum(ctx, canvas, analyser, isMic) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const bars = 24;
+      const barW = (w / bars) - 2;
+      let peak = 0;
+      let data = new Uint8Array(bars);
+
+      if (analyser) {
+        analyser.getByteFrequencyData(data);
+      } else {
+        for (let i = 0; i < bars; i++) {
+          data[i] = 6 + Math.sin(Date.now() / 220 + i * 0.6) * 4;
+        }
+      }
+
+      for (let i = 0; i < bars; i++) {
+        const val = data[i];
+        if (val > peak) peak = val;
+        const barH = Math.max(3, (val / 255) * (h - 6));
+        const x = i * (barW + 2);
+        const y = h - barH;
+        const grad = ctx.createLinearGradient(0, y, 0, h);
+        if (isMic) {
+          grad.addColorStop(0, val > 210 ? '#f43f5e' : '#22d3ee');
+          grad.addColorStop(1, '#0284c7');
+        } else {
+          grad.addColorStop(0, val > 210 ? '#f43f5e' : '#fde047');
+          grad.addColorStop(0.6, '#f59e0b');
+          grad.addColorStop(1, '#10b981');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, barW, barH);
+      }
+
+      const db = peak < 3 ? '-∞ dB' : (20 * Math.log10(peak / 255)).toFixed(1) + ' dB';
+      if (isMic) {
+        document.getElementById('micDbLabel').textContent = db;
+      } else {
+        document.getElementById('musicDbLabel').textContent = db;
+        const badge = document.getElementById('peakBadge');
+        if (peak > 225) {
+          badge.textContent = 'OVER! (LIMITER AKTIF)';
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        } else {
+          badge.textContent = 'STABIL • AMAN';
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        }
+      }
+    }
+
+    function animate() {
+      drawSpectrum(mCtx, musicCanvas, musicAnalyser, false);
+      drawSpectrum(cCtx, micCanvas, micAnalyser, true);
+      requestAnimationFrame(animate);
+    }
+
+    // Boot
+    renderChannels();
+    updateInspector();
+    window.onload = () => {
+      resizeCanvases();
+      animate();
+    };
   </script>
 </body>
 </html>
-
